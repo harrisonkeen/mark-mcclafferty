@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mark McClafferty · website concept</title>
+<meta name="description" content="Website concept for Mark McClafferty, actor. Not his official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/suit-profile.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/sunset-pacific.webp">
+<!-- Package 4 · Double Exposure (grammar from the lemo-opuscar "double-exposure" style): his B&W profile is a window, the
+     Pacific sunset printed only into its shadows, sliding at a slower speed until it registers with the sea outside. -->
+<style>
+  :root {
+    --ink: #0d0e10;         /* page base */
+    --ink-2: #16181b;
+    --fog: #2b2a33;         /* hero backdrop under the sky photo (was flat grey) */
+    --paper: #f3e8d6;       /* titles: the style's pale warm white */
+    --dim: rgba(243, 232, 214, .62);
+    --line: rgba(243, 232, 214, .16);
+    --lamp: #ff8a3a;        /* clickables only: the style's one warm hue (lamp light), pushed brighter */
+    --lamp-core: #ffd58a;
+    --glow: rgba(255, 138, 58, .5);
+    --gutter: clamp(18px, 5vw, 84px);
+    --display: "Newsreader", Georgia, serif;
+    --text: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h2 { font: italic 400 clamp(40px, 5.4vw, 76px)/1 var(--display); margin: 0 0 .5em; letter-spacing: -.01em; }
+  .kicker { font: 700 12px/1 var(--text); letter-spacing: .24em; text-transform: uppercase; color: var(--dim); margin: 0 0 16px; }
+  .sec { padding: clamp(80px, 10vw, 150px) var(--gutter); position: relative; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border-radius: 999px; background: var(--lamp); color: #1a0f05; font: 700 14px/1 var(--text);
+         letter-spacing: .06em; text-decoration: none; box-shadow: 0 0 0 0 var(--glow), 0 10px 44px rgba(255, 138, 58, .5); transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(255, 138, 58, .2), 0 14px 56px rgba(255, 138, 58, .6); }
+  .btn svg { width: 11px; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+           background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+  /* ---------- Hero: the window ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 600px; overflow: hidden; background: var(--fog); isolation: isolate; }
+  /* first exposure (outside): the same sunset, printed in monochrome and lifted, like a high-key sky */
+  .outside { position: absolute; inset: -6% 0 0 0; z-index: 0; }
+  .outside img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: grayscale(.35) saturate(1.5) contrast(1.02) brightness(.95); }
+  .outside::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,30,60,.35) 0%, rgba(40,30,60,0) 38%, rgba(13,14,16,.6) 100%); }
+  /* warm the cloud deck: violet up top, sunset orange toward the horizon */
+  .outside::before { content: ""; position: absolute; inset: 0; z-index: 1; mix-blend-mode: soft-light; pointer-events: none;
+                     background: linear-gradient(180deg, rgba(150, 70, 170, .85) 0%, rgba(255, 110, 60, .8) 55%, rgba(255, 150, 60, .5) 72%, transparent 85%); }
+  /* the portrait: real photo, soft faded edges, never a cut-out */
+  .dx { position: absolute; top: 0; right: 0; bottom: 0; width: min(62vw, calc(var(--screen, 100svh) * .9)); z-index: 1;
+        -webkit-mask: linear-gradient(90deg, transparent 0, #000 34%), linear-gradient(0deg, transparent 0, #000 22%); -webkit-mask-composite: source-in;
+        mask: linear-gradient(90deg, transparent 0, #000 34%) , linear-gradient(0deg, transparent 0, #000 22%); mask-composite: intersect; }
+  .dx > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+  /* second exposure: printed only into the dark of the suit and hair (matte = the photo's own shadows, face kept clear) */
+  .dx-in { position: absolute; inset: 0; mix-blend-mode: screen; overflow: hidden;
+           -webkit-mask: url(assets/photos/suit-profile-matte.webp) 50% 18% / cover no-repeat; mask: url(assets/photos/suit-profile-matte.webp) 50% 18% / cover no-repeat; }
+  .dx-in .fill { position: absolute; object-fit: cover; object-position: 50% 62%; max-width: none; will-change: transform; filter: saturate(1.7) brightness(1.12);
+                 transform: translate3d(0, 0, 0); }
+  .dx-in .fill.start { transform: translate3d(4%, 22%, 0) scale(1.12); }
+  .dx-in .fill.go { transition: transform 2.6s cubic-bezier(.16, 1, .3, 1); }
+  .lampx { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; opacity: 0;
+           background: radial-gradient(circle, var(--lamp-core) 0 18%, rgba(255,138,58,.75) 30%, rgba(255,138,58,0) 70%); transition: opacity .9s ease, transform .9s ease; transform: scale(.4); }
+  .lampx.on { opacity: 1; transform: scale(1); }
+  .hero-copy { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 27%; z-index: 3; pointer-events: none; }
+  .hero-copy > * { pointer-events: auto; }
+  .name { font: italic 400 clamp(56px, 9.4vw, 150px)/.86 var(--display); letter-spacing: -.02em; margin: 0; color: var(--paper);
+          text-shadow: 0 2px 40px rgba(13,14,16,.45); max-width: 9ch; animation: develop 1s .15s cubic-bezier(.2,.7,.2,1) both; }
+  .name span { display: block; }
+  .name span + span { padding-left: .7em; }
+  @keyframes develop { from { opacity: 0; filter: blur(14px); letter-spacing: .02em; } to { opacity: 1; filter: blur(0); letter-spacing: -.02em; } }
+  .horizon-line { position: absolute; left: 0; right: 0; top: 73%; height: 1px; z-index: 2; background: linear-gradient(90deg, transparent, rgba(255,138,58,.85) 30%, rgba(255,138,58,0) 85%); box-shadow: 0 0 14px var(--glow);
+                  transform-origin: 0 50%; animation: draw 1.6s 1.9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes draw { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+  .hero-meta { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(73% + 26px); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px;
+               animation: rise .8s .55s ease both; }
+  .hero-meta p { margin: 0; font: 500 14px/1.5 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  .hero-meta p b { color: var(--lamp-core); font-weight: 700; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Reel ---------- */
+  .reel { background: var(--ink); }
+  .reel .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .stage { display: grid; place-items: center; min-height: 520px; position: relative; }
+  .stage::before { content: ""; position: absolute; inset: 6% 2%; background: radial-gradient(closest-side, rgba(255,138,58,.12), transparent); pointer-events: none; }
+  .screen-frame { --ratio: 608 / 1080; position: relative; aspect-ratio: var(--ratio); width: min(100%, calc(var(--screen, 100svh) * .74 * var(--ratio))); background: #000; overflow: hidden;
+                  border-radius: 3px; box-shadow: 0 0 0 1px var(--line), 0 40px 90px rgba(0,0,0,.6); transition: width .4s ease; }
+  .screen-frame video { width: 100%; height: 100%; object-fit: cover; background: #000; display: block; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 86px; height: 86px; border-radius: 50%; border: 0; background: var(--lamp); color: #1a0f05; cursor: pointer;
+               box-shadow: 0 0 0 10px rgba(255,138,58,.18), 0 10px 40px rgba(255,138,58,.4); transition: transform .2s, opacity .3s; display: grid; place-items: center; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(transparent, rgba(0,0,0,.8)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 700 12px var(--text); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: var(--lamp); border-radius: inherit; }
+  .rc-time { font: 500 12px var(--text); color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+  .tabs { display: grid; gap: 4px; }
+  .tab { display: grid; grid-template-columns: 74px 1fr auto; gap: 16px; align-items: center; text-align: left; padding: 10px 12px 10px 10px; border: 0; border-radius: 4px; cursor: pointer;
+         background: transparent; color: var(--paper); font: inherit; border-left: 2px solid transparent; transition: background .2s; }
+  .tab img { width: 74px; height: 74px; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .3s; }
+  .tab:hover { background: rgba(243,232,214,.05); }
+  .tab.on { background: rgba(255,138,58,.08); border-left-color: var(--lamp); }
+  .tab.on img, .tab:hover img { filter: none; }
+  .tab b { display: block; font: italic 400 23px/1.1 var(--display); }
+  .tab small { display: block; font-size: 13px; color: var(--dim); line-height: 1.35; margin-top: 4px; }
+  .tab .go { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,138,58,.6); color: var(--lamp); }
+  .tab.on .go { background: var(--lamp); color: #1a0f05; }
+  .tab .go svg { width: 10px; margin-left: 2px; }
+  .now { margin: 22px 0 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .now span { color: var(--paper); }
+
+  /* ---------- Scenes: three layouts to choose from (MOCKUP ONLY: data-v a / b / c) ---------- */
+  .reel { overflow: hidden; isolation: isolate; }
+  .reel .cine { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .reel .cine img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: saturate(1.5) brightness(.78); }
+  .reel .cine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0, rgba(13,14,16,.25) 30%, rgba(13,14,16,.5) 75%, var(--ink) 100%); }
+  .reel[data-v="b"] .cine { opacity: 1; }
+  .reel[data-v="b"] .wrap, .reel[data-v="c"] .wrap { grid-template-columns: 1fr; justify-items: center; }
+  .reel[data-v="b"] h2, .reel[data-v="b"] .kicker { text-align: center; }
+  .reel[data-v="b"] .stage::before { background: radial-gradient(closest-side, rgba(255,138,58,.35), transparent); }
+  .reel[data-v="b"] .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .reel[data-v="b"] .tab { grid-template-columns: 44px auto; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid rgba(255,138,58,.55); background: rgba(13,14,16,.6); backdrop-filter: blur(6px); }
+  .reel[data-v="b"] .tab img { width: 44px; height: 44px; border-radius: 50%; }
+  .reel[data-v="b"] .tab b { font-size: 19px; }
+  .reel[data-v="b"] .tab small, .reel[data-v="b"] .tab .go { display: none; }
+  .reel[data-v="b"] .tab.on { background: var(--lamp); color: #1a0f05; border-color: var(--lamp); }
+  .reel[data-v="b"] .now { text-align: center; }
+  .reel[data-v="c"] .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); width: 100%; margin-top: 10px; align-items: start; }
+  .reel[data-v="c"] .tab { grid-template-columns: 1fr; position: relative; padding: 0; border: 0; background: none; gap: 12px; }
+  .reel[data-v="c"] .tab img { width: 100%; height: auto; aspect-ratio: 3 / 4; border-radius: 3px; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+  .reel[data-v="c"] .tab .go { position: absolute; left: 12px; top: 12px; background: rgba(13,14,16,.6); }
+  .reel[data-v="c"] .tab.on .go { background: var(--lamp); color: #1a0f05; }
+  .reel[data-v="c"] .tab.on img { box-shadow: 0 0 0 2px var(--lamp), 0 0 40px var(--glow); }
+  .reel[data-v="c"] .tab:hover { background: none; }
+  .reel[data-v="c"] .tab b { font-size: 21px; }
+
+  /* ---------- Portraits: plain photographs, staggered, then a colour strip ---------- */
+  .portraits { background: linear-gradient(180deg, var(--ink) 0, #191a1d 50%, var(--ink) 100%); }
+  .ex-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(14px, 2vw, 28px); align-items: start; }
+  .ex { margin: 0; position: relative; }
+  .ex img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 30px 70px rgba(0,0,0,.5); will-change: transform; }
+  .ex figcaption { margin-top: 12px; font: 500 12px var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+  .ex:nth-child(1) { grid-column: 1 / span 5; }
+  .ex:nth-child(2) { grid-column: 7 / span 4; margin-top: 18%; }
+  .ex:nth-child(3) { grid-column: 2 / span 4; margin-top: -6%; }
+  .ex:nth-child(4) { grid-column: 7 / span 5; margin-top: 10%; }
+  .stills { margin-top: clamp(40px, 6vw, 80px); display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+  .stills figure { flex: 0 0 clamp(200px, 22vw, 300px); margin: 0; scroll-snap-align: start; }
+  .stills img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+  .stills figcaption { font-size: 12px; color: var(--dim); margin-top: 8px; letter-spacing: .06em; }
+  .stills-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: clamp(70px, 9vw, 120px); }
+  .stills-head h3 { margin: 0; font: italic 400 30px var(--display); }
+  .stills-head p { margin: 0; font-size: 13px; color: var(--dim); }
+
+  /* ---------- Leading roles: three layouts (MOCKUP ONLY: data-v a / b / c) ---------- */
+  .known { background: var(--ink); overflow: hidden; isolation: isolate; }
+  .known .sea { position: absolute; inset: auto 0 0 0; height: 70%; z-index: -1; pointer-events: none; opacity: .55;
+                -webkit-mask: linear-gradient(180deg, transparent, #000 45%, #000 72%, transparent); mask: linear-gradient(180deg, transparent, #000 45%, #000 72%, transparent); }
+  .known .sea img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: saturate(1.3) brightness(.6); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 26px); }
+  .card { margin: 0; cursor: default; }
+  .card .poster { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .card .poster img { width: 100%; height: 100%; object-fit: cover; }
+  .card .poster::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--lamp); box-shadow: 0 0 16px var(--glow); opacity: 0; transition: opacity .3s; }
+  .card:hover .poster::after { opacity: 1; }
+  .card .refl { display: none; }
+  .card b { display: block; font: italic 400 24px/1.15 var(--display); margin-top: 16px; }
+  .card small { display: block; color: var(--dim); font-size: 14px; margin-top: 4px; }
+  .card .star { color: var(--lamp-core); }
+  .card .more { display: none; }
+  /* B: spotlight. One poster large, the others as a list beside it; click to swap */
+  .known[data-v="b"] .cards { grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); grid-auto-rows: min-content; column-gap: clamp(30px, 5vw, 80px); row-gap: 16px; align-items: start; }
+  .known[data-v="b"] .card { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: center; grid-column: 2; cursor: pointer; padding: 10px; border-radius: 4px; transition: background .2s; }
+  .known[data-v="b"] .card:hover { background: rgba(255,138,58,.08); }
+  .known[data-v="b"] .card b { margin-top: 0; }
+  .known[data-v="b"] .card.feat { grid-column: 1; grid-row: 1 / span 4; display: block; cursor: default; padding: 0; background: none; }
+  .known[data-v="b"] .card.feat .poster { box-shadow: 0 0 0 1px rgba(255,138,58,.4), 0 40px 100px rgba(0,0,0,.7), 0 0 80px rgba(255,138,58,.16); }
+  .known[data-v="b"] .card.feat b { font-size: clamp(28px, 3vw, 40px); margin-top: 22px; }
+  .known[data-v="b"] .card.feat .more { display: block; margin: 12px 0 0; color: var(--dim); max-width: 44ch; }
+  /* C: horizon. The posters stand on the sunset line and reflect in the sea */
+  .known[data-v="c"] .sea { inset: 0; height: auto; opacity: 1; -webkit-mask: none; mask: none; }
+  .known[data-v="c"] .sea img { object-position: 50% 62%; filter: saturate(1.5) brightness(.62); }
+  .known[data-v="c"] .sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0, rgba(13,14,16,.1) 30%, rgba(13,14,16,.15) 70%, var(--ink) 100%); }
+  .known[data-v="c"] .cards { gap: clamp(20px, 3vw, 50px); padding: 0 clamp(0px, 3vw, 50px); }
+  .known[data-v="c"] .card .refl { display: block; aspect-ratio: 2 / 1.1; overflow: hidden; opacity: .32; margin-top: 2px; filter: blur(1px);
+                                   -webkit-mask: linear-gradient(180deg, #000, transparent 85%); mask: linear-gradient(180deg, #000, transparent 85%); }
+  .known[data-v="c"] .card .refl img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; transform: scaleY(-1); transform-origin: 50% 50%; }
+  .known[data-v="c"] .card b { margin-top: -26px; position: relative; text-shadow: 0 2px 18px #000; }
+
+  /* ---------- Credits: every poster, two rows that page sideways (from Binge, in this style) ---------- */
+  .credits-sec { background: #0a0b0c; overflow: hidden; isolation: isolate; }
+  .credits-sec .glowline { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--lamp) 30%, transparent 80%); opacity: .5; }
+  .cr-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+  .cr-head h2 { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,138,58,.45); background: transparent; color: var(--paper); font: 600 14px var(--text); cursor: pointer; transition: background .2s; }
+  .chip:hover { background: rgba(255,138,58,.12); }
+  .chip.on { background: var(--lamp); border-color: var(--lamp); color: #1a0f05; box-shadow: 0 6px 24px rgba(255,138,58,.35); }
+  .rows-wrap { position: relative; margin: 0 calc(var(--gutter) * -1); }
+  .rows { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: clamp(132px, 12.5vw, 176px); gap: 26px 16px;
+          overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); padding: 6px var(--gutter) 18px; scrollbar-width: none; }
+  .rows::-webkit-scrollbar { display: none; }
+  .pc { margin: 0; scroll-snap-align: start; }
+  .pc .pic { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 3px; background: linear-gradient(160deg, #2a1c22, #0e0f12 70%); box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .pc .pic img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) sepia(.25) brightness(.82) contrast(1.05); transition: filter .4s, transform .4s; }
+  .pc:hover .pic img { filter: none; transform: scale(1.04); }
+  .pc .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(255,120,50,.25)); mix-blend-mode: screen; pointer-events: none; }
+  .pc .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; text-align: center; font: italic 400 21px/1.15 var(--display); color: var(--paper);
+            background: radial-gradient(ellipse at 50% 85%, rgba(255,138,58,.35), transparent 60%); }
+  .pc .rt { position: absolute; top: 8px; left: 8px; padding: 3px 7px; border-radius: 4px; background: rgba(13,14,16,.78); font: 700 12px var(--text); color: var(--lamp-core); z-index: 1; }
+  .pc .yr { position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 4px; background: rgba(13,14,16,.78); font: 600 11px var(--text); z-index: 1; }
+  .pc b { display: block; font: italic 400 17px/1.2 var(--display); margin-top: 10px; }
+  .pc small { display: block; font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .pc[hidden] { display: none; }
+  .pager { position: absolute; top: calc(50% - 40px); width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--lamp); color: #1a0f05; font-size: 28px; line-height: 1; cursor: pointer; z-index: 2;
+           box-shadow: 0 0 0 8px rgba(255,138,58,.16), 0 10px 30px rgba(0,0,0,.5); transition: transform .2s, opacity .3s; }
+  .pager:hover { transform: scale(1.07); }
+  .pager.prev { left: 14px; } .pager.next { right: 14px; }
+  .pager[disabled] { opacity: 0; pointer-events: none; }
+  .credit-note { margin: 18px 0 0; font-size: 13px; color: var(--dim); }
+  .credit-note a { color: var(--lamp); }
+
+  /* ---------- Casting & bookings: the night printed inside him ---------- */
+  footer { position: relative; min-height: min(900px, calc(var(--screen, 100svh) * 1)); padding: clamp(110px, 13vw, 190px) var(--gutter) calc(40px + env(safe-area-inset-bottom)); overflow: hidden; background: #05060a; isolation: isolate;
+           display: flex; flex-direction: column; justify-content: center; }
+  footer .night { position: absolute; inset: -8% 0 0; z-index: -3; }
+  footer .night img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: saturate(1.15) brightness(.78); will-change: transform; }
+  footer .night::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,6,10,.85), rgba(5,6,10,.3) 55%, rgba(5,6,10,.1)), linear-gradient(180deg, #0a0b0c, transparent 20%); }
+  .dxf { position: absolute; top: 0; right: 0; bottom: 0; width: min(58vw, 820px); z-index: -2;
+         -webkit-mask: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(0deg, transparent 0, #000 25%); -webkit-mask-composite: source-in;
+         mask: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(0deg, transparent 0, #000 25%); mask-composite: intersect; }
+  .dxf > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: brightness(.58) contrast(1.75); }
+  .dxf-in { position: absolute; inset: 0; mix-blend-mode: screen; overflow: hidden; opacity: 0; transition: opacity 3.2s ease .3s;
+            -webkit-mask: url(assets/photos/suit-profile-matte.webp) 50% 18% / cover no-repeat; mask: url(assets/photos/suit-profile-matte.webp) 50% 18% / cover no-repeat; }
+  footer.in .dxf-in { opacity: 1; }
+  .dxf-in img { position: absolute; left: -20%; top: -10%; width: 150%; height: 130%; max-width: none; object-fit: cover; object-position: 60% 0;
+                filter: saturate(1.4) brightness(1.5) contrast(1.15); animation: drift 70s linear infinite alternate; }
+  @keyframes drift { to { transform: translate3d(-12%, 4%, 0) rotate(2deg); } }
+  .comet { position: absolute; z-index: -1; left: 48%; top: 12%; width: 220px; height: 1.5px; opacity: 0; pointer-events: none; transform: rotate(18deg);
+           background: linear-gradient(90deg, transparent, var(--lamp-core)); box-shadow: 0 0 8px var(--lamp); }
+  footer.in .comet { animation: comet 9s 2.6s ease-in infinite; }
+  @keyframes comet { 0% { opacity: 0; translate: 0 0; } 3% { opacity: 1; } 11% { opacity: 0; translate: 380px 124px; } 100% { opacity: 0; translate: 380px 124px; } }
+  footer .copy { max-width: 620px; }
+  footer h2 { margin-bottom: .3em; font-size: clamp(48px, 6.6vw, 104px); }
+  footer .whisper { margin: 0 0 8px; font: italic 400 clamp(20px, 2vw, 26px) var(--display); color: var(--lamp-core); opacity: 0; transform: translateY(8px); transition: opacity 1.4s 1.6s, transform 1.4s 1.6s; }
+  footer.in .whisper { opacity: .9; transform: none; }
+  .contact { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 30px 0 0; }
+  .btn.ghost { background: rgba(13,14,16,.4); color: var(--lamp); box-shadow: inset 0 0 0 1px rgba(255,138,58,.8); backdrop-filter: blur(4px); }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--lamp), 0 10px 40px rgba(255,138,58,.3); }
+  .contact-note { margin: 22px 0 0; color: var(--dim); font-size: 15px; max-width: 46ch; }
+  .colophon { margin: clamp(80px, 10vw, 140px) 0 0; font-size: 13px; color: var(--dim); }
+  .built-by { display: inline-block; font-size: 12px; letter-spacing: .02em; opacity: .85; padding-left: 12px; margin-left: 8px; border-left: 1px solid rgba(243, 232, 214, .25); }
+  .built-by a { color: inherit; text-underline-offset: 3px; }
+
+  /* ---------- Sticky menu: appears once the hero has gone ---------- */
+  html { scroll-padding-top: 76px; }
+  .topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 12px var(--gutter);
+            background: rgba(13,14,16,.78); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--line);
+            transform: translateY(-110%); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .topnav.show { transform: none; }
+  .topnav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--lamp) 40%, transparent); opacity: .6; }
+  .tn-name { font: italic 400 24px/1 var(--display); text-decoration: none; white-space: nowrap; }
+  .tn-links { display: flex; gap: 6px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .tn-links a { padding: 8px 12px; border-radius: 999px; font: 600 13px var(--text); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--dim); white-space: nowrap; transition: color .2s, background .2s; }
+  .tn-links a:hover { color: var(--paper); background: rgba(243,232,214,.06); }
+  .tn-links a.on { color: var(--lamp); }
+  .tn-cta { padding: 10px 18px; font-size: 13px; }
+
+  /* ---------- MOCKUP ONLY: layout options panel ---------- */
+  .opts { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 9998; width: 250px; background: #fff; color: #16171a; border-radius: 12px; overflow: hidden;
+          box-shadow: 0 18px 50px rgba(0,0,0,.4); font: 500 13px/1.3 system-ui, -apple-system, sans-serif; }
+  .opts h6 { margin: 0; padding: 11px 14px; font: 700 11px system-ui; letter-spacing: .12em; text-transform: uppercase; background: #16171a; color: #fff; cursor: pointer; display: flex; justify-content: space-between; }
+  .opts .o-row { padding: 10px 14px; border-top: 1px solid #eee; }
+  .opts .o-row p { margin: 0 0 7px; font-weight: 700; font-size: 12px; }
+  .opts .o-btns { display: flex; gap: 6px; }
+  .opts button { flex: 1; padding: 7px 4px; border-radius: 7px; border: 1px solid #ddd; background: #f7f7f7; font: 600 12px system-ui; cursor: pointer; color: #16171a; }
+  .opts button.on { background: #16171a; color: #fff; border-color: #16171a; }
+  .opts small { display: block; color: #888; font-size: 11px; margin-top: 6px; min-height: 2.6em; }
+  .opts.min .o-row { display: none; }
+
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(8, 9, 10, .95); }
+  .lightbox img { max-height: 88vh; max-width: 88vw; }
+  .lightbox button { position: fixed; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(243,232,214,.3); background: rgba(13,14,16,.85); color: var(--paper); font-size: 26px; line-height: 1; cursor: pointer; }
+  .lb-prev { left: 16px; top: 50%; } .lb-next { right: 16px; top: 50%; } .lb-close { top: 16px; right: 16px; }
+
+  @media (max-width: 980px) {
+    .reel .wrap { grid-template-columns: 1fr; }
+    .stage { min-height: 0; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .known[data-v="b"] .cards { grid-template-columns: 1fr; }
+    .known[data-v="b"] .card, .known[data-v="b"] .card.feat { grid-column: 1; grid-row: auto; }
+    .reel[data-v="c"] .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tn-name { display: none; }
+    .tn-links { margin-left: 0; }
+  }
+  @media (max-width: 700px) {
+    .dx { width: 100%; -webkit-mask: linear-gradient(0deg, transparent 0, #000 40%); mask: linear-gradient(0deg, transparent 0, #000 40%); }
+    .dx > img { object-position: 62% 18%; }
+    .dx-in { -webkit-mask-position: 62% 18%; mask-position: 62% 18%; }
+    .hero { min-height: 520px; }
+    .hero-copy { bottom: 30%; }
+    .name { font-size: clamp(50px, 15vw, 76px); text-shadow: 0 1px 3px rgba(13,14,16,.55), 0 2px 26px rgba(13,14,16,.75); }
+    .horizon-line { top: 70%; }
+    .hero-meta { top: calc(70% + 18px); }
+    .hero-meta { gap: 12px 20px; }
+    .hero-meta p { font-size: 12px; }
+    .ex-grid { grid-template-columns: 1fr 1fr; }
+    .ex:nth-child(n) { grid-column: auto; margin-top: 0; }
+    .ex:nth-child(1) { grid-column: 1 / -1; }
+    .ex:nth-child(even) { margin-top: 26px; }
+    .tab { grid-template-columns: 60px 1fr auto; }
+    .tab img { width: 60px; height: 60px; }
+    .reel[data-v="c"] .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reel[data-v="c"] .tab img { width: 100%; height: auto; }
+    .pager { display: none; }
+    .dxf { width: 100%; opacity: .7; }
+    .tn-cta { display: none; }
+    .topnav { padding-top: 4px; padding-bottom: 4px; }
+    .tn-links { flex: 1; justify-content: space-between; gap: 0; }
+    .tn-links a { padding: 13px 6px; font-size: 11.5px; letter-spacing: .06em; }
+    .opts { right: 12px; width: auto; }
+    .built-by { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+    .stills-head { flex-direction: column; gap: 6px; }
+  }
+  @media (max-width: 380px) { .tn-links .lg { display: none; } }
+  .stills-head .swipe { display: none; }
+  @media (pointer: coarse) {
+    .stills-head .swipe { display: inline; }
+    .chip { padding: 11px 16px; }
+    .tn-links a { padding-top: 13px; padding-bottom: 13px; }
+    .tn-cta { padding-top: 14px; padding-bottom: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; transition: none !important; scroll-behavior: auto !important; }
+    .dx-in .fill.start { transform: none; }
+    .lampx { opacity: 1; transform: none; }
+    .dxf-in, footer .whisper { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<script>
+  // Phones: pin the hero to the first screen height in px (in-app browsers resize svh as the toolbar hides).
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <a class="tn-name" href="#top">Mark McClafferty</a>
+  <div class="tn-links"><a href="#screen">Scenes</a><a href="#portraits">Portraits</a><a href="#known"><span class="lg">Leading </span>roles</a><a href="#credits">Credits</a></div>
+  <a class="btn tn-cta" href="#contact">Casting &amp; bookings</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="outside" data-depth=".45"><img src="assets/photos/sunset-pacific.webp" alt="" fetchpriority="high"></div>
+  <div class="dx">
+    <img src="assets/photos/suit-profile.webp" srcset="assets/photos/suit-profile-800.webp 800w, assets/photos/suit-profile.webp 1440w" sizes="(max-width:700px) 100vw, 62vw"
+         alt="Mark McClafferty, black-and-white portrait in a tailored suit, looking back over his shoulder">
+    <div class="dx-in" aria-hidden="true">
+      <img class="fill start" src="assets/photos/sunset-pacific.webp" alt="">
+    </div>
+  </div>
+  <div class="horizon-line" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1 class="name"><span>Mark</span><span>McClafferty</span></h1>
+  </div>
+  <div class="hero-meta">
+    <a class="btn" href="#screen"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>Watch the scenes</a>
+    <p><b>Mason Knight</b> in <i>Yes, Mr. Knight</i> · Los Angeles</p>
+  </div>
+  <div class="grain"></div>
+</header>
+
+<section class="sec reel" id="screen" data-v="a">
+  <div class="cine" aria-hidden="true"><img src="assets/photos/sunset-pacific.webp" alt="" loading="lazy"></div>
+  <p class="kicker">Now showing</p>
+  <h2>Scenes</h2>
+  <div class="wrap" data-screen>
+    <div>
+      <div class="stage">
+        <div class="screen-frame">
+          <video src="assets/video/knight.mp4" poster="assets/video/knight.jpg" preload="none" playsinline></video>
+          <button class="screen-go" aria-label="Play Yes, Mr. Knight"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <p class="now">Now showing · <span data-now>Yes, Mr. Knight</span></p>
+    </div>
+    <div class="tabs">
+      <button class="tab on" aria-pressed="true" data-src="assets/video/knight.mp4" data-poster="assets/video/knight.jpg" data-ratio="608 / 1080" data-title="Yes, Mr. Knight"><img src="assets/video/knight.jpg" alt="" loading="lazy"><span><b>Yes, Mr. Knight</b><small>as Mason Knight · the ballroom · 1:08</small></span><span class="go"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/knight-2.mp4" data-poster="assets/video/knight-2.jpg" data-ratio="608 / 1080" data-title="Yes, Mr. Knight · scene two"><img src="assets/video/knight-2.jpg" alt="" loading="lazy"><span><b>Yes, Mr. Knight</b><small>as Mason Knight · scene two · 1:08</small></span><span class="go"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/monologue.mp4" data-poster="assets/video/monologue.jpg" data-ratio="1 / 1" data-title="Monologue"><img src="assets/video/monologue.jpg" alt="" loading="lazy"><span><b>Monologue</b><small>an emotional scene · 1:21</small></span><span class="go"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/fraternity.mp4" data-poster="assets/video/fraternity.jpg" data-ratio="608 / 1080" data-title="The Fraternity · trailer"><img src="assets/video/fraternity.jpg" alt="" loading="lazy"><span><b>The Fraternity</b><small>as Kai Reidel · season one trailer · 1:34</small></span><span class="go"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/passenger.mp4" data-poster="assets/video/passenger.jpg" data-ratio="1196 / 720" data-title="The Passenger"><img src="assets/video/passenger.jpg" alt="" loading="lazy"><span><b>The Passenger</b><small>fashion film · dir. Adam Stevens · with Jayda Stephens · 0:52</small></span><span class="go"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec portraits" id="portraits">
+  <p class="kicker">Portraits</p>
+  <h2>In black and white</h2>
+  <div class="ex-grid" data-gallery>
+    <figure class="ex"><img src="assets/photos/turtleneck-bw-800.webp" data-full="assets/photos/turtleneck-bw.webp" alt="Black turtleneck by the sea, black and white" loading="lazy" data-rise=".06"><figcaption>Low tide</figcaption></figure>
+    <figure class="ex"><img src="assets/photos/jacket-bw-800.webp" data-full="assets/photos/jacket-bw.webp" alt="Leather jacket and open shirt, black and white" loading="lazy" data-rise="-.05"><figcaption>Canyon road</figcaption></figure>
+    <figure class="ex"><img src="assets/photos/shadow-bw-800.webp" data-full="assets/photos/shadow-bw.webp" alt="Half in shadow, jacket over one shoulder" loading="lazy" data-rise=".04"><figcaption>After hours</figcaption></figure>
+    <figure class="ex"><img src="assets/photos/hands-hair-800.webp" data-full="assets/photos/hands-hair.webp" alt="Black-and-white portrait, hands in his hair" loading="lazy" data-rise="-.06"><figcaption>Pacific</figcaption></figure>
+  </div>
+
+  <div class="stills-head"><h3>In colour</h3><p>Stills and portraits · <span class="swipe">swipe · </span>tap to open</p></div>
+  <div class="stills" data-gallery>
+    <figure><img src="assets/photos/white-tee-still-800.webp" data-full="assets/photos/white-tee-still.webp" alt="Film still, white tee, warm light" loading="lazy"><figcaption>On set</figcaption></figure>
+    <figure><img src="assets/photos/tie-still-800.webp" data-full="assets/photos/tie-still.webp" alt="Film still, shirt and tie" loading="lazy"><figcaption>On set</figcaption></figure>
+    <figure><img src="assets/photos/smile-still-800.webp" data-full="assets/photos/smile-still.webp" alt="Film still, smiling" loading="lazy"><figcaption>On set</figcaption></figure>
+    <figure><img src="assets/photos/window-light-800.webp" data-full="assets/photos/window-light.webp" alt="Portrait in window light" loading="lazy"><figcaption>Window light</figcaption></figure>
+    <figure><img src="assets/photos/white-shirt-sea-800.webp" data-full="assets/photos/white-shirt-sea.webp" alt="White shirt by the ocean" loading="lazy"><figcaption>Ocean</figcaption></figure>
+    <figure><img src="assets/photos/black-shirt-800.webp" data-full="assets/photos/black-shirt.webp" alt="Black shirt in a corridor" loading="lazy"><figcaption>Editorial</figcaption></figure>
+    <figure><img src="assets/photos/cardigan-800.webp" data-full="assets/photos/cardigan.webp" alt="Film still, cardigan and striped tie" loading="lazy"><figcaption>On set</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec known" id="known" data-v="a">
+  <div class="sea" aria-hidden="true"><img src="assets/photos/sunset-pacific-800.webp" alt="" loading="lazy"></div>
+  <p class="kicker">Known for</p>
+  <h2>Leading roles</h2>
+  <div class="cards">
+    <figure class="card feat"><div class="poster"><img src="assets/posters/yes-mr-knight.webp" alt="Yes, Mr. Knight poster" loading="lazy"></div><div class="refl" aria-hidden="true"><img src="assets/posters/yes-mr-knight-300.webp" alt="" loading="lazy"></div><div><b>Yes, Mr. Knight</b><small>as Mason Knight · 2024, and the 2025 sequel</small><p class="more">Lead role across both series, 2024 and 2025. Two scenes are in Scenes above.</p></div></figure>
+    <figure class="card"><div class="poster"><img src="assets/posters/take-me-back-to-the-night-we-met.webp" alt="Take Me Back to the Night We Met poster" loading="lazy"></div><div class="refl" aria-hidden="true"><img src="assets/posters/take-me-back-to-the-night-we-met-300.webp" alt="" loading="lazy"></div><div><b>Take Me Back to the Night We Met</b><small>as Aaron Lansing · 2026 · <span class="star">IMDb 8.0</span></small><p class="more">Lead role · vertical series · 2026.</p></div></figure>
+    <figure class="card"><div class="poster"><img src="assets/posters/my-girl.webp" alt="My Girl poster" loading="lazy"></div><div class="refl" aria-hidden="true"><img src="assets/posters/my-girl-300.webp" alt="" loading="lazy"></div><div><b>My Girl</b><small>as Tanner Taylor · 2025 · <span class="star">IMDb 8.2</span></small><p class="more">Lead role · vertical series · 2025.</p></div></figure>
+    <figure class="card"><div class="poster"><img src="assets/posters/the-fraternity.webp" alt="The Fraternity poster" loading="lazy"></div><div class="refl" aria-hidden="true"><img src="assets/posters/the-fraternity-300.webp" alt="" loading="lazy"></div><div><b>The Fraternity</b><small>as Kai Reidel · 2026 · <span class="star">IMDb 8.1</span></small><p class="more">Vertical series · 2026. The season-one trailer is in Scenes above.</p></div></figure>
+  </div>
+</section>
+
+<section class="sec credits-sec" id="credits">
+  <i class="glowline" aria-hidden="true"></i>
+  <div class="cr-head">
+    <div><p class="kicker">Starring Mark McClafferty</p><h2>Every role</h2></div>
+    <div class="filters" role="group" aria-label="Filter by year">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="2026">2026</button><button class="chip" data-f="2025">2025</button><button class="chip" data-f="2024">2024</button><button class="chip" data-f="earlier">Earlier</button><button class="chip" data-f="Upcoming">Coming soon</button>
+    </div>
+  </div>
+  <div class="rows-wrap">
+    <button class="pager prev" aria-label="Previous titles" disabled>&#8249;</button>
+    <div class="rows" data-rows></div>
+    <button class="pager next" aria-label="More titles">&#8250;</button>
+  </div>
+  <p class="credit-note"><span data-count></span> · ratings from IMDb · credits before 2025 billed as Mark Vega · <a href="https://www.imdb.com/name/nm8746509/" rel="noopener">Full IMDb page</a></p>
+</section>
+
+<footer id="contact" data-in>
+  <div class="night" aria-hidden="true"><img src="assets/bg/night-sky.webp" alt="" loading="lazy"></div>
+  <div class="dxf" aria-hidden="true">
+    <img src="assets/photos/suit-profile-800.webp" alt="" loading="lazy">
+    <div class="dxf-in"><img src="assets/bg/night-sky.webp" alt="" loading="lazy"></div>
+  </div>
+  <i class="comet" aria-hidden="true"></i>
+  <div class="copy">
+    <p class="kicker">Casting &amp; bookings</p>
+    <p class="whisper">After the sun goes down</p>
+    <h2>Mark McClafferty</h2>
+    <div class="contact">
+      <a class="btn" href="https://www.imdb.com/name/nm8746509/" rel="noopener">Representation on IMDb</a>
+      <a class="btn ghost" href="https://www.instagram.com/markhmcclafferty/" rel="noopener">Message on Instagram</a>
+    </div>
+    <p class="contact-note">Based in Los Angeles. Agent and manager details are listed on his IMDbPro page.</p>
+  </div>
+  <p class="colophon">&copy; 2026 Mark McClafferty <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Mark McClafferty's official site</span></p>
+</footer>
+
+<script src="assets/credits.js"></script>
+<script>
+(() => {
+  /* ---- Credits: every title as a poster, two rows paging sideways, year filter ---- */
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const rows = document.querySelector('[data-rows]'), count = document.querySelector('[data-count]');
+  rows.innerHTML = CREDITS.map(c => `<figure class="pc" data-y="${c.y}"><div class="pic">${c.p ? `<img src="assets/posters/${c.p}-300.webp" alt="${esc(c.t)} poster" loading="lazy">` : `<span class="ph">${esc(c.t)}</span>`}`
+    + `${c.s ? `<span class="rt">★ ${c.s.toFixed(1)}</span>` : ''}<span class="yr">${c.y === 'Upcoming' ? c.n : c.y}</span></div><b>${esc(c.t)}</b><small>${c.r ? 'as ' + esc(c.r) : ''}${c.k !== 'Series' ? ' · ' + c.k : ''}</small></figure>`).join('');
+  const pcs = [...rows.children], prev = document.querySelector('.pager.prev'), next = document.querySelector('.pager.next');
+  const edges = () => { prev.disabled = rows.scrollLeft < 8; next.disabled = rows.scrollLeft + rows.clientWidth > rows.scrollWidth - 8; };
+  const filter = f => { let n = 0; pcs.forEach(el => { const y = el.dataset.y;
+      const show = f === 'all' || y === f || (f === 'earlier' && /^\d+$/.test(y) && +y < 2024); el.hidden = !show; n += show; });
+    count.textContent = n + (n === 1 ? ' title' : ' titles'); rows.scrollLeft = 0; edges(); };
+  document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(o => o.classList.toggle('on', o === ch)); filter(ch.dataset.f); }));
+  prev.onclick = () => rows.scrollBy({ left: -rows.clientWidth * .8, behavior: 'smooth' });
+  next.onclick = () => rows.scrollBy({ left: rows.clientWidth * .8, behavior: 'smooth' });
+  rows.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
+  filter('all');
+
+  /* ---- Leading roles, option B: click a title to bring it into the spotlight ---- */
+  const known = document.querySelector('.known'), cardsEl = known.querySelector('.cards');
+  cardsEl.addEventListener('click', e => { if (known.dataset.v !== 'b') return; const c = e.target.closest('.card'); if (!c || c.classList.contains('feat')) return;
+    cardsEl.querySelector('.feat').classList.remove('feat'); c.classList.add('feat'); cardsEl.prepend(c); });
+
+  /* ---- MOCKUP ONLY: layout options for Scenes and Leading roles (remembered between visits) ---- */
+  if (!/[?&]nooptions/.test(location.search)) {
+    const KEY = 'mark-p4-opts', saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const OPTS = [['screen', 'Scenes', { a: 'Screen + list', b: 'Cinema at sunset: the player centred on the colour sunset, titles as chips', c: 'Clip cards: player on top, every clip as a big card' }],
+                  ['known', 'Leading roles', { a: 'Four posters over the sea', b: 'Spotlight: one poster large, click the others to swap', c: 'Horizon: posters stand on the sunset and reflect in the water' }]];
+    const panel = document.createElement('div'); panel.className = 'opts';
+    panel.innerHTML = '<h6>Options · mockup only <span>&#9662;</span></h6>' + OPTS.map(([id, label, d]) =>
+      `<div class="o-row" data-for="${id}"><p>${label}</p><div class="o-btns">${Object.keys(d).map(k => `<button data-k="${k}">${k.toUpperCase()}</button>`).join('')}</div><small></small></div>`).join('');
+    document.body.append(panel);
+    panel.classList.add('min');
+    panel.querySelector('h6').onclick = () => panel.classList.toggle('min');
+    OPTS.forEach(([id, , d]) => { const row = panel.querySelector(`[data-for="${id}"]`), sec = document.getElementById(id);
+      const set = k => { sec.dataset.v = k; row.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); row.querySelector('small').textContent = d[k];
+        saved[id] = k; localStorage.setItem(KEY, JSON.stringify(saved)); };
+      row.querySelectorAll('button').forEach(b => b.onclick = () => set(b.dataset.k)); set(saved[id] || 'a'); });
+  }
+
+  /* ---- Sticky menu: shows once the hero has scrolled away; marks the section you're in ---- */
+  const nav = document.querySelector('.topnav'), links = [...nav.querySelectorAll('.tn-links a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const navTick = () => { const h = document.querySelector('.hero').offsetHeight; nav.classList.toggle('show', scrollY > h - 90);
+    let cur = -1; secs.forEach((sec, i) => { if (sec.getBoundingClientRect().top < innerHeight * .4) cur = i; }); links.forEach((a, i) => a.classList.toggle('on', i === cur)); };
+  addEventListener('scroll', navTick, { passive: true }); navTick();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero'), dx = document.querySelector('.dx'), fill = document.querySelector('.dx-in .fill');
+  const inner = document.querySelector('.dx-in'), outside = document.querySelector('.outside');
+
+  /* ---- Register: the sunset inside the window is the same photograph as the sea outside, placed in hero coordinates ---- */
+  const place = () => {
+    const h = hero.getBoundingClientRect(), d = dx.getBoundingClientRect(), o = outside.getBoundingClientRect();
+    Object.assign(fill.style, { left: (o.left - d.left) + 'px', top: (o.top - h.top) + 'px', width: o.width + 'px', height: o.height + 'px' });
+    placeLamps();
+  };
+  /* Lamps: warm lights on the far shore, only visible where they fall inside the silhouette */
+  const lamps = [[.30, .720], [.44, .722], [.56, .718], [.66, .724], [.78, .721], [.90, .719]].map(([x, y]) => {
+    const l = document.createElement('i'); l.className = 'lampx'; l.dataset.x = x; l.dataset.y = y; inner.append(l); return l; });
+  function placeLamps() {
+    const h = hero.getBoundingClientRect(), d = dx.getBoundingClientRect();
+    lamps.forEach(l => { l.style.left = (h.width * l.dataset.x - (d.left - h.left)) + 'px'; l.style.top = (h.height * l.dataset.y) + 'px'; });
+  }
+  place(); addEventListener('resize', place);
+  const settle = () => {
+    if (reduce) { fill.classList.remove('start'); lamps.forEach(l => l.classList.add('on')); return; }
+    requestAnimationFrame(() => { fill.classList.add('go'); fill.classList.remove('start'); });
+    lamps.forEach((l, i) => setTimeout(() => l.classList.add('on'), 2300 + i * 260));
+  };
+  fill.complete ? setTimeout(settle, 250) : fill.addEventListener('load', () => setTimeout(settle, 150));
+
+  /* ---- Two speeds on scroll: outside world at .45, the window's fill slower still, so they slide apart as you leave ---- */
+  if (!reduce) {
+    const rises = [...document.querySelectorAll('[data-rise]')];
+    const foot = document.querySelector('footer'), night = foot.querySelector('.night img'), inner = foot.querySelector('.dxf-in img');
+    let ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const y = scrollY, H = innerHeight;
+      if (y < H * 1.2) { outside.style.transform = `translate3d(0, ${y * .45}px, 0)`; if (fill.classList.contains('go')) { fill.style.transition = 'none'; fill.style.transform = `translate3d(0, ${y * .25}px, 0)`; } }
+      rises.forEach(im => { const r = im.getBoundingClientRect(); if (r.bottom < -100 || r.top > H + 100) return;
+        im.style.transform = `translate3d(0, ${(r.top + r.height / 2 - H / 2) * parseFloat(im.dataset.rise)}px, 0)`; });
+      const fr = foot.getBoundingClientRect();
+      if (fr.top < H && fr.bottom > 0) { const q = fr.top + fr.height / 2 - H / 2; night.style.transform = `translate3d(0, ${q * .18}px, 0)`; inner.style.translate = `0 ${q * .08}px`; }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    setTimeout(() => { fill.addEventListener('transitionend', () => { fill.style.transition = 'none'; }, { once: true }); }, 0);
+    onScroll();
+  }
+})();
+</script>
+<script src="assets/mark.js" defer></script>
+<script src="assets/picker.js" defer></script>
+</body>
+</html>

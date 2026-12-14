@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mark McClafferty · website concept</title>
+<meta name="description" content="Website concept for Mark McClafferty, actor. Not his official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/wet.webp" fetchpriority="high">
+<!-- Package 1 · Silver: darkroom noir. His wet-hair side-lit portrait develops on load like a print in the tray; prints dry on the line;
+     the reel sits in a light box; credits are a contact-sheet index; the enlarger switches off at the end. -->
+<style>
+  :root {
+    --dark: #0c0c0c;        /* hero: the wet-hair portrait's own backdrop (#0c0c0c–#161616) */
+    --room: #121212;
+    --paper: #ecebe6;       /* silver-gelatin paper */
+    --paper-2: #d9d7d0;
+    --grey: #8b8a86;
+    --dim: rgba(236, 235, 230, .6);
+    --line: rgba(236, 235, 230, .14);
+    --safe: #d93a2b;        /* safelight red: clickables only */
+    --gutter: clamp(18px, 5vw, 84px);
+    --display: "Instrument Serif", "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --pencil: "Nanum Pen Script", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--dark); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--room); color: var(--paper); font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h2 { font: 400 clamp(46px, 6.4vw, 96px)/.92 var(--display); margin: 0 0 .45em; letter-spacing: -.005em; }
+  h2 i { color: var(--paper-2); }
+  .kicker { font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 0 0 18px; }
+  .sec { padding: clamp(80px, 10vw, 150px) var(--gutter); position: relative; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; background: var(--safe); color: #fff; font: 700 13px/1 var(--text);
+         letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; box-shadow: 0 0 40px rgba(217, 58, 43, .35); transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(217, 58, 43, .55); }
+  .btn svg { width: 10px; }
+  .link { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--safe); text-underline-offset: 6px; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; z-index: 5;
+           background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+  /* ---------- Hero: the print develops ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 600px; overflow: hidden; background: var(--dark); isolation: isolate; }
+  .print { position: absolute; top: 0; right: clamp(0px, 9vw, 170px); bottom: 0; width: min(62vw, calc(var(--screen, 100svh) * .8)); z-index: 1;
+           -webkit-mask: linear-gradient(90deg, transparent 0, #000 38%, #000 82%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 38%, #000 82%, transparent 100%); }
+  .print img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; animation: develop 1.25s .1s cubic-bezier(.3, .6, .2, 1) both; }
+  @keyframes develop {
+    0% { filter: brightness(2.4) contrast(.2) blur(2px); opacity: .25; }
+    25% { opacity: 1; }
+    55% { filter: brightness(1.4) contrast(.62) blur(.6px); }
+    100% { filter: none; }
+  }
+  /* the tray: a faint liquid shimmer while it develops */
+  .tray { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+          background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.10) 45%, transparent 60%) 0 0 / 260% 100%;
+          animation: tray 1.5s .1s ease-out both; }
+  @keyframes tray { 0% { opacity: .9; background-position: 120% 0; } 100% { opacity: 0; background-position: -60% 0; } }
+  /* one slow raking light across his face */
+  .rake { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: soft-light;
+          background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.55) 48%, transparent 58%) 0 0 / 300% 100%; background-position: 140% 0;
+          animation: rake 2.6s 1.3s cubic-bezier(.45, 0, .2, 1) both; }
+  @keyframes rake { from { background-position: 140% 0; } to { background-position: -40% 0; } }
+  .hero-copy { position: absolute; left: var(--gutter); bottom: clamp(48px, calc(var(--screen, 100svh) * .09), 110px); z-index: 4; max-width: 60vw; }
+  .name { margin: 0; font: 400 clamp(72px, 12.5vw, 210px)/.8 var(--display); letter-spacing: -.01em; text-transform: uppercase; color: var(--paper);
+          animation: fadein .7s .15s ease both; }
+  .name span { display: block; }
+  .name span + span { font-size: .62em; letter-spacing: .01em; margin-top: .08em; }
+  .name .lit { background: linear-gradient(115deg, var(--paper) 40%, #fff 50%, var(--paper) 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+               background-position: 140% 0; animation: rake 2.6s 1.5s cubic-bezier(.45, 0, .2, 1) both; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 34px; animation: fadein .7s .6s ease both; }
+  .hero-row p { margin: 0; font: 400 13px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .safelight { position: absolute; top: 26px; left: var(--gutter); z-index: 4; display: flex; align-items: center; gap: 10px; font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+  .safelight i { width: 8px; height: 8px; border-radius: 50%; background: var(--safe); box-shadow: 0 0 14px var(--safe); }
+
+  /* ---------- The drying line (gallery) ---------- */
+  .line-sec { background: #0b0b0b; overflow: hidden; padding-left: 0; padding-right: 0; isolation: isolate; }
+  .bgp { position: absolute; inset: -14% 0; z-index: -1; pointer-events: none; }
+  .bgp img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+  .bgp::after { content: ""; position: absolute; inset: 0; }
+  .line-sec .bgp img { object-position: 50% 40%; opacity: .7; }
+  .line-sec .bgp::after { background: linear-gradient(180deg, #121212 0, rgba(12,12,12,.35) 16%, rgba(12,12,12,.2) 60%, #121212 100%), linear-gradient(90deg, rgba(12,12,12,.7), transparent 55%); }
+  .line-sec > .kicker, .line-sec > h2 { padding: 0 var(--gutter); }
+  .wire { position: relative; margin-top: clamp(30px, 4vw, 60px); height: var(--h); }
+  .wire svg { position: absolute; left: 0; top: 0; width: 100%; height: 40px; overflow: visible; }
+  .wire svg path { stroke: rgba(236,235,230,.35); stroke-width: 1.2; fill: none; }
+  .row { position: absolute; top: 0; left: 0; display: flex; gap: var(--gap); padding: 0 var(--gutter); will-change: transform; }
+  .hang { flex: 0 0 auto; width: var(--w); transform-origin: 50% 11px; animation: sway var(--sw, 7s) ease-in-out infinite alternate; }
+  /* the peg: the wire runs through it 11px from its top (script sets each print's height on the curve) */
+  .hang::before { content: ""; display: block; width: 14px; height: 32px; margin: 0 auto -9px; border-radius: 2px; position: relative; z-index: 1;
+                  background: linear-gradient(180deg, transparent 15px, rgba(190,190,190,.85) 15px 17px, transparent 17px), linear-gradient(90deg, #5e4c39, #8c7558 50%, #5e4c39);
+                  box-shadow: 0 3px 6px rgba(0,0,0,.5); }
+  .hang.test { width: calc(var(--w) * .5); }
+  .hang.test .pr img { aspect-ratio: 2 / 5; object-position: 58% 40%; }
+  .ts { position: relative; }
+  .ts .bands { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(5, 1fr); pointer-events: none; }
+  .ts .bands i { border-bottom: 1px solid rgba(255,255,255,.25); }
+  .ts .bands i:nth-child(1) { background: rgba(236,235,230,.72); } .ts .bands i:nth-child(2) { background: rgba(236,235,230,.48); }
+  .ts .bands i:nth-child(3) { background: rgba(236,235,230,.24); } .ts .bands i:nth-child(4) { background: rgba(236,235,230,.08); } .ts .bands i:nth-child(5) { background: rgba(0,0,0,.25); border: 0; }
+  .hang .pr { background: var(--paper); padding: 9px 9px 34px; box-shadow: 0 18px 40px rgba(0,0,0,.55); position: relative; }
+  .hang .pr img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .hang .pr b { position: absolute; left: 12px; right: 12px; bottom: 6px; font: 400 21px/1 var(--pencil); color: #3b3a37; display: flex; justify-content: space-between; }
+  @keyframes sway { from { transform: rotate(calc(var(--r, 1deg) * -1)); } to { transform: rotate(var(--r, 1deg)); } }
+  .wire.far { --h: 300px; --w: 170px; --gap: 70px; filter: blur(1.4px) brightness(.62); }
+  .wire.mid { --h: 400px; --w: 240px; --gap: 60px; filter: brightness(.85); }
+  .wire.near { --h: 520px; --w: 330px; --gap: 54px; }
+  .line-note { padding: 0 var(--gutter); margin: 20px 0 0; font: 400 13px var(--mono); color: var(--dim); letter-spacing: .08em; }
+
+  /* ---------- Light box (reel) ---------- */
+  .reel { background: #0b0b0b; overflow: hidden; isolation: isolate; }
+  .reel::before { content: ""; position: absolute; z-index: -1; right: -10%; top: -10%; width: 70%; height: 80%; pointer-events: none;
+                  background: radial-gradient(closest-side, rgba(217,58,43,.16), transparent); }
+  .reel .bgp img { object-position: 50% 50%; opacity: .14; filter: blur(3px); }
+  .reel .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr); gap: clamp(28px, 4vw, 70px); align-items: center; }
+  .lightbox-table { position: relative; padding: clamp(40px, 5vw, 70px) clamp(20px, 3vw, 40px) clamp(20px, 2.4vw, 30px); border-radius: 4px; overflow: hidden; isolation: isolate;
+                    background: #f2f1ec url(assets/bg/light-table.webp) 50% 50% / cover no-repeat;
+                    box-shadow: 0 0 140px rgba(246,245,240,.16), 0 40px 90px rgba(0,0,0,.6); display: grid; place-items: center; }
+  .lightbox-table::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 45%, rgba(246,245,240,.55), transparent 60%); pointer-events: none; }
+  .lightbox-table .screen-frame { z-index: 1; }
+  .screen-frame { --ratio: 608 / 1080; position: relative; aspect-ratio: var(--ratio); width: min(100%, calc(var(--screen, 100svh) * .66 * var(--ratio))); background: #000; overflow: hidden; transition: width .4s ease;
+                  box-shadow: 0 0 0 6px #111, 0 0 0 7px #000; }
+  .screen-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--safe); color: #fff; cursor: pointer;
+               box-shadow: 0 0 40px rgba(217,58,43,.6); transition: transform .2s, opacity .3s; display: grid; place-items: center; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(transparent, rgba(0,0,0,.8)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 500 12px var(--mono); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 4px; background: rgba(255,255,255,.25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: var(--safe); }
+  .rc-time { font: 400 12px var(--mono); color: rgba(255,255,255,.75); }
+  .tabs { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .tab { display: grid; grid-template-columns: 46px 64px 1fr; gap: 16px; align-items: center; text-align: left; padding: 14px 6px; border: 0; border-bottom: 1px solid var(--line); cursor: pointer;
+         background: transparent; color: var(--paper); font: inherit; transition: background .2s; }
+  .tab .no { font: 500 13px var(--mono); color: var(--dim); }
+  .tab img { width: 64px; height: 64px; object-fit: cover; filter: grayscale(1); }
+  .tab b { display: block; font: 400 27px/1 var(--display); }
+  .tab small { display: block; font: 400 12px/1.4 var(--mono); color: var(--dim); margin-top: 5px; letter-spacing: .04em; }
+  .tab:hover { background: rgba(236,235,230,.04); }
+  .tab.on .no { color: var(--safe); }
+  .tab.on .no::before { content: "▶ "; }
+  .tab.on img { filter: none; }
+  .now { position: relative; margin: 22px 0 0; padding: 7px 14px; font: 400 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #5c5a55; text-align: center; background: rgba(246,245,240,.82); border-radius: 2px; }
+  .now span { color: #222; }
+
+  /* ---------- Known for: four prints ---------- */
+  .known { background: radial-gradient(ellipse 90% 60% at 50% 100%, #1b1916, transparent 70%), #0d0d0d; overflow: hidden; isolation: isolate; }
+  .known .bgp img { object-position: 50% 30%; opacity: .45; }
+  .known .bgp::after { background: linear-gradient(180deg, #0c0c0c 0, rgba(12,12,12,.4) 25%, rgba(12,12,12,.55) 100%); }
+  .known::before { content: ""; position: absolute; z-index: -1; left: 15%; right: 15%; top: 0; height: 75%; pointer-events: none;
+                   background: radial-gradient(ellipse 60% 70% at 50% 0, rgba(246,245,240,.2), transparent 70%); }
+  .known::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 120px; height: 14px; margin-left: -60px; border-radius: 0 0 60px 60px; pointer-events: none;
+                  background: radial-gradient(ellipse at 50% 0, #fffbe8, rgba(255,240,200,.35) 45%, transparent 75%); }
+  .card { position: relative; }
+  .card::before { content: ""; position: absolute; top: -7px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; z-index: 2;
+                  background: radial-gradient(circle at 35% 35%, #f2f2f2, #8f8f8f 60%, #4a4a4a); box-shadow: 0 3px 5px rgba(0,0,0,.55); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.4vw, 34px); }
+  .card { margin: 0; background: var(--paper); padding: 10px 10px 16px; color: #1b1b1a; box-shadow: 0 24px 50px rgba(0,0,0,.5); transform: rotate(var(--t, 0deg)); transition: transform .3s; }
+  .card:nth-child(1) { --t: -1.2deg; } .card:nth-child(2) { --t: .8deg; margin-top: 26px; } .card:nth-child(3) { --t: -.6deg; } .card:nth-child(4) { --t: 1.3deg; margin-top: 18px; }
+  .card:hover { transform: rotate(0) translateY(-4px); }
+  .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+  .card b { display: block; font: 400 25px/1.05 var(--display); margin-top: 12px; }
+  .card small { display: block; font: 400 21px/1.1 var(--pencil); color: #4a4945; margin-top: 4px; }
+
+  /* ---------- Contact-sheet index (credits) ---------- */
+  .index { background: #0a0a0a; overflow: hidden; isolation: isolate; }
+  .index .bgp img { object-position: 50% 50%; opacity: .1; filter: blur(2px); }
+  .index .bgp::after { background: linear-gradient(180deg, #0a0a0a 0, rgba(10,10,10,.3) 30%, rgba(10,10,10,.6) 100%); }
+  .contact-strip { position: relative; margin: 0 calc(var(--gutter) * -1) clamp(30px, 4vw, 54px); padding: 30px 0 26px; background: #171512; overflow: hidden;
+                   box-shadow: 0 30px 60px rgba(0,0,0,.5); --holes: repeating-linear-gradient(90deg, transparent 0 14px, #0a0a0a 14px 26px, transparent 26px 40px); }
+  .contact-strip::before, .contact-strip::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--holes); z-index: 1; }
+  .contact-strip::before { top: 9px; } .contact-strip::after { bottom: 9px; }
+  .contact-strip .track { display: flex; width: max-content; padding: 6px 0 0; will-change: transform; }
+  .contact-strip .set { display: flex; gap: 12px; padding-right: 12px; flex: none; }
+  .fr { margin: 0; width: clamp(92px, 8.4vw, 124px); flex: none; min-width: 0; position: relative; }
+  .fr img { display: block; width: 100%; max-width: 100%; aspect-ratio: 2 / 3; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(.82); }
+  .fr.mk img { filter: grayscale(.15) contrast(1.05); }
+  .fr figcaption { margin-top: 6px; font: 400 10px var(--mono); letter-spacing: .1em; color: #e8b84a; }
+  .fr .gp { position: absolute; left: -9px; top: -9px; width: calc(100% + 18px); aspect-ratio: 2 / 3; overflow: visible; pointer-events: none; }
+  .fr .gp path { fill: none; stroke: #f0c64e; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 100;
+                 transition: stroke-dashoffset 1.1s cubic-bezier(.5, 0, .3, 1); filter: drop-shadow(0 0 1px rgba(0,0,0,.6)); }
+  .index.in .fr .gp path { stroke-dashoffset: 0; }
+  .fr .tick { position: absolute; right: -6px; bottom: 18px; font: 400 30px/1 var(--pencil); color: #f0c64e; transform: rotate(-8deg); opacity: 0; transition: opacity .4s 1s; }
+  .index.in .fr .tick { opacity: 1; }
+  .strip { position: relative; padding: 34px clamp(16px, 3vw, 40px); background: #1a1a1a;
+           --holes: repeating-linear-gradient(90deg, transparent 0 14px, #0e0e0e 14px 26px, transparent 26px 40px); }
+  .strip::before, .strip::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--holes); }
+  .strip::before { top: 10px; } .strip::after { bottom: 10px; }
+  .strip h3 { margin: 0 0 16px; font: 500 12px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #e8b84a; }
+  .strip + .strip { margin-top: 24px; }
+  .clist { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: clamp(20px, 3vw, 44px); counter-reset: f; }
+  .clist.short { columns: 2; }
+  .clist li { break-inside: avoid; display: grid; grid-template-columns: 40px 1fr auto; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid rgba(236,235,230,.07); counter-increment: f; }
+  .clist li::before { content: counter(f, decimal-leading-zero) "A"; font: 400 11px var(--mono); color: #e8b84a; padding-top: 4px; }
+  .clist i { font: 400 20px/1.15 var(--display); font-style: normal; }
+  .clist span { grid-column: 2; font: 400 12px var(--mono); color: var(--dim); }
+  .clist em { grid-column: 3; grid-row: 1; font: 400 11px var(--mono); font-style: normal; color: var(--dim); padding-top: 4px; }
+  .credit-note { margin: 22px 0 0; font: 400 12px var(--mono); color: var(--dim); letter-spacing: .04em; }
+
+  /* ---------- Footer: under the enlarger (Gemini photo); the timer counts down, his print exposes on the easel, lights out ---------- */
+  footer { position: relative; padding: clamp(110px, 12vw, 170px) var(--gutter) calc(40px + env(safe-area-inset-bottom)); background: #050505; overflow: hidden; isolation: isolate; }
+  footer::before { content: ""; position: absolute; z-index: -1; left: -10%; top: 10%; width: 60%; height: 80%; pointer-events: none;
+                   background: radial-gradient(closest-side, rgba(217,58,43,.13), transparent); }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 520px); gap: clamp(30px, 5vw, 90px); align-items: center; }
+  footer .glow { display: flex; gap: 10px; align-items: center; font: 500 11px var(--mono); letter-spacing: .2em; color: var(--dim); text-transform: uppercase; margin-bottom: 26px; }
+  footer .glow i { width: 8px; height: 8px; border-radius: 50%; background: var(--safe); box-shadow: 0 0 14px var(--safe); }
+  footer h2 { font-size: clamp(56px, 8vw, 130px); text-transform: uppercase; line-height: .82; }
+  .timer { display: inline-flex; align-items: baseline; gap: 14px; margin: 0 0 26px; padding: 10px 16px; border: 1px solid rgba(236,235,230,.16); border-radius: 3px; background: rgba(0,0,0,.4);
+           font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+  .timer b { font: 500 28px/1 var(--mono); letter-spacing: .04em; color: #ff6a5a; text-shadow: 0 0 12px rgba(217,58,43,.7); font-variant-numeric: tabular-nums; }
+  .bench { position: relative; aspect-ratio: 895 / 1120; isolation: isolate;
+           -webkit-mask: radial-gradient(ellipse 72% 70% at 50% 52%, #000 55%, transparent 100%); mask: radial-gradient(ellipse 72% 70% at 50% 52%, #000 55%, transparent 100%); }
+  .bench > img { width: 100%; height: 100%; object-fit: cover; transition: filter 1.6s ease; }
+  .bench .beam { position: absolute; left: 30%; top: 46%; width: 44%; height: 42%; pointer-events: none; opacity: 0; mix-blend-mode: screen; transition: opacity 1s ease;
+                 background: radial-gradient(ellipse 50% 60% at 50% 70%, rgba(255,252,240,.35), transparent 70%); }
+  /* the print on the easel: his photo multiplied onto the lit paper, laid into the easel's perspective */
+  .bench .easel { position: absolute; left: 35.6%; top: 75.2%; width: 31.6%; height: 8.2%; pointer-events: none; mix-blend-mode: multiply; overflow: hidden; opacity: 0;
+                  transition: opacity 5s ease, filter 5s ease; filter: brightness(2.4) contrast(.3); }
+  .bench .easel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+  footer.in .bench .beam { opacity: 1; }
+  footer.in .bench .easel { opacity: .92; filter: none; }
+  footer.out .bench > img { filter: brightness(.6); }
+  .bench-wrap { position: relative; }
+  /* the finished print slides out onto the bench once the timer ends */
+  .done { position: absolute; left: -14%; bottom: 2%; width: 46%; margin: 0; padding: 9px 9px 30px; background: var(--paper); z-index: 2;
+          box-shadow: 0 30px 60px rgba(0,0,0,.7); transform: translate(40px, 40px) rotate(-2deg); opacity: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .3s, opacity .8s ease .3s; }
+  .done img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+  .done figcaption { position: absolute; left: 12px; right: 12px; bottom: 4px; font: 400 21px/1 var(--pencil); color: #3b3a37; display: flex; justify-content: space-between; }
+  footer.out .done { opacity: 1; transform: rotate(-6deg); }
+  footer.out .bench .beam { opacity: 0; }
+  .contact { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 30px; }
+  .contact-note { margin: 22px 0 0; color: var(--dim); font-size: 15px; max-width: 46ch; }
+  .colophon { margin: clamp(70px, 9vw, 120px) 0 0; font: 400 12px var(--mono); color: var(--dim); }
+  .built-by { display: inline-block; font-size: 12px; letter-spacing: .02em; opacity: .85; padding-left: 12px; margin-left: 8px; border-left: 1px solid rgba(236, 235, 230, .25); }
+  .built-by a { color: inherit; text-underline-offset: 3px; }
+  html.at-end { background: #050505; }
+
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(5, 5, 5, .95); }
+  .lightbox img { max-height: 88vh; max-width: 88vw; }
+  .lightbox button { position: fixed; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(236,235,230,.3); background: rgba(12,12,12,.85); color: var(--paper); font-size: 26px; line-height: 1; cursor: pointer; }
+  .lb-prev { left: 16px; top: 50%; } .lb-next { right: 16px; top: 50%; } .lb-close { top: 16px; right: 16px; }
+
+  @media (max-width: 980px) {
+    .reel .wrap { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .clist { columns: 2; }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: 520px; } /* fits a 568px phone, so the copy never slides under the picker bar */
+    /* raised ~20% so his face sits above the name; the bottom fade takes the chin into the dark */
+    .print { top: -20%; bottom: 20%; right: 0; width: 100%; -webkit-mask: linear-gradient(0deg, transparent 0, #000 40%); mask: linear-gradient(0deg, transparent 0, #000 40%); }
+    .print img { object-position: 62% 30%; }
+    .hero-copy { max-width: none; right: var(--gutter); bottom: 40px; }
+    .name { font-size: clamp(60px, 19vw, 96px); }
+    .hero-row p { font-size: 11px; }
+    .wire.far { --h: 230px; --w: 130px; --gap: 40px; }
+    .wire.mid { --h: 300px; --w: 180px; --gap: 36px; }
+    .wire.near { --h: 380px; --w: 240px; --gap: 30px; }
+    .clist, .clist.short { columns: 1; }
+    .tab { grid-template-columns: 34px 54px 1fr; }
+    .tab img { width: 54px; height: 54px; }
+    .foot { grid-template-columns: 1fr; }
+    .bench-wrap { max-width: 420px; margin-left: 12%; }
+    .built-by { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+  }
+  @media (pointer: coarse) { .contact .link { display: inline-block; padding: 13px 0; } }
+  .more-credits { display: none; }
+  @media (max-width: 700px) {
+    .clist.clip li:nth-child(n+11) { display: none; }
+    .more-credits { display: block; margin: 18px 0 4px; padding: 14px 22px; border: 1px solid var(--safe); border-radius: 2px; background: transparent; color: var(--paper, #ecebe6);
+                    font: 500 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+    .hang { animation: none; }
+  }
+</style>
+<script>
+  // Phones: pin the hero to the first screen height in px (in-app browsers resize svh as the toolbar hides).
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="safelight" aria-hidden="true"><i></i>Darkroom</div>
+  <div class="print"><img src="assets/photos/wet.webp" srcset="assets/photos/wet-800.webp 800w, assets/photos/wet.webp 1440w" sizes="(max-width:700px) 100vw, 64vw"
+       alt="Mark McClafferty, black-and-white portrait, wet hair, side light" fetchpriority="high"></div>
+  <div class="tray" aria-hidden="true"></div>
+  <div class="rake" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1 class="name"><span class="lit">Mark</span><span class="lit">McClafferty</span></h1>
+    <div class="hero-row">
+      <a class="btn" href="#screen"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>Watch the scenes</a>
+      <p>Lead in 40 series · Los Angeles</p>
+    </div>
+  </div>
+  <div class="grain"></div>
+</header>
+
+<section class="sec line-sec">
+  <div class="bgp" aria-hidden="true"><img src="assets/bg/darkroom-wall.webp" alt="" loading="lazy" data-par=".22"></div>
+  <p class="kicker">The drying line</p>
+  <h2>Prints, <i>still wet</i></h2>
+  <div data-gallery>
+    <div class="wire far" data-speed="-.18"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q500 36 1000 8"/></svg>
+      <div class="row">
+        <div class="hang" style="--r:.8deg;--sw:8s"><div class="pr"><img src="assets/photos/stairs-400.webp" data-full="assets/photos/stairs.webp" alt="Silhouette on a stairway, black and white" loading="lazy"><b><span>09</span><span>stairwell</span></b></div></div>
+        <div class="hang" style="--r:1.2deg;--sw:6.5s"><div class="pr"><img src="assets/photos/jacket-walk-400.webp" data-full="assets/photos/jacket-walk.webp" alt="Jacket, walking, black and white" loading="lazy"><b><span>10</span><span></span></b></div></div>
+        <div class="hang" style="--r:.6deg;--sw:7.4s"><div class="pr"><img src="assets/photos/blazer-sky-800.webp" data-full="assets/photos/blazer-sky.webp" alt="Blazer under a white canopy, black and white" loading="lazy" style="aspect-ratio:4/5;object-position:30% 50%"><b><span>11</span><span></span></b></div></div>
+        <div class="hang" style="--r:1deg;--sw:9s"><div class="pr"><img src="assets/photos/jacket-dark-400.webp" data-full="assets/photos/jacket-dark.webp" alt="Dark jacket, low light" loading="lazy"><b><span>12</span><span></span></b></div></div>
+        <div class="hang" style="--r:.9deg;--sw:7s"><div class="pr"><img src="assets/photos/hands-hair-400.webp" data-full="assets/photos/hands-hair.webp" alt="Hands in his hair, black and white" loading="lazy"><b><span>13</span><span></span></b></div></div>
+      </div>
+    </div>
+    <div class="wire mid" data-speed=".26"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q500 34 1000 6"/></svg>
+      <div class="row">
+        <div class="hang test" style="--r:.5deg;--sw:7.6s"><div class="pr"><div class="ts"><img src="assets/photos/wet-400.webp" data-full="assets/photos/wet.webp" alt="Test strip of the wet-hair portrait at five exposures" loading="lazy"><span class="bands"><i></i><i></i><i></i><i></i><i></i></span></div><b><span>test</span><span>2 · 32s</span></b></div></div>
+        <div class="hang" style="--r:1.3deg;--sw:6s"><div class="pr"><img src="assets/photos/turtleneck-bw-800.webp" data-full="assets/photos/turtleneck-bw.webp" alt="Black turtleneck by the sea" loading="lazy"><b><span>05</span><span>the coast</span></b></div></div>
+        <div class="hang" style="--r:.7deg;--sw:7.8s"><div class="pr"><img src="assets/photos/suit-chair-800.webp" data-full="assets/photos/suit-chair.webp" alt="Seated in a grey suit" loading="lazy"><b><span>06</span><span></span></b></div></div>
+        <div class="hang" style="--r:1deg;--sw:6.8s"><div class="pr"><img src="assets/photos/shadow-bw-800.webp" data-full="assets/photos/shadow-bw.webp" alt="Half in shadow, jacket over one shoulder" loading="lazy"><b><span>07</span><span></span></b></div></div>
+        <div class="hang" style="--r:.8deg;--sw:8.4s"><div class="pr"><img src="assets/photos/white-shirt-bw-800.webp" data-full="assets/photos/white-shirt-bw.webp" alt="White shirt on the rocks, black and white" loading="lazy"><b><span>08</span><span></span></b></div></div>
+      </div>
+    </div>
+    <div class="wire near" data-speed="-.34"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q500 32 1000 6"/></svg>
+      <div class="row">
+        <div class="hang" style="--r:.6deg;--sw:7.2s"><div class="pr"><img src="assets/photos/suit-profile-800.webp" data-full="assets/photos/suit-profile.webp" alt="Grey suit, looking back over his shoulder" loading="lazy"><b><span>01</span><span>keeper</span></b></div></div>
+        <div class="hang" style="--r:1deg;--sw:8.6s"><div class="pr"><img src="assets/photos/turtleneck-sea-800.webp" data-full="assets/photos/turtleneck-sea.webp" alt="Turtleneck on the beach, black and white" loading="lazy"><b><span>02</span><span></span></b></div></div>
+        <div class="hang" style="--r:.8deg;--sw:6.6s"><div class="pr"><img src="assets/photos/jacket-bw-800.webp" data-full="assets/photos/jacket-bw.webp" alt="Leather jacket and open shirt" loading="lazy"><b><span>03</span><span></span></b></div></div>
+        <div class="hang" style="--r:1.1deg;--sw:7.9s"><div class="pr"><img src="assets/photos/wet-800.webp" data-full="assets/photos/wet.webp" alt="Wet hair, side light" loading="lazy"><b><span>04</span><span>this one</span></b></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="line-note">Tap any print to see it full size.</p>
+</section>
+
+<section class="sec reel" id="screen">
+  <p class="kicker">On the light box</p>
+  <h2>Scenes</h2>
+  <div class="wrap" data-screen>
+    <div>
+      <div class="lightbox-table">
+        <div class="screen-frame">
+          <video src="assets/video/knight.mp4" poster="assets/video/knight.jpg" preload="none" playsinline></video>
+          <button class="screen-go" aria-label="Play Yes, Mr. Knight"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+        </div>
+        <p class="now">Now showing · <span data-now>Yes, Mr. Knight</span></p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" aria-pressed="true" data-src="assets/video/knight.mp4" data-poster="assets/video/knight.jpg" data-ratio="608 / 1080" data-title="Yes, Mr. Knight"><span class="no">01</span><img src="assets/video/knight.jpg" alt="" loading="lazy"><span><b>Yes, Mr. Knight</b><small>as Mason Knight · the ballroom · 1:08</small></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/knight-2.mp4" data-poster="assets/video/knight-2.jpg" data-ratio="608 / 1080" data-title="Yes, Mr. Knight · scene two"><span class="no">02</span><img src="assets/video/knight-2.jpg" alt="" loading="lazy"><span><b>Yes, Mr. Knight</b><small>as Mason Knight · scene two · 1:08</small></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/monologue.mp4" data-poster="assets/video/monologue.jpg" data-ratio="1 / 1" data-title="Monologue"><span class="no">03</span><img src="assets/video/monologue.jpg" alt="" loading="lazy"><span><b>Monologue</b><small>an emotional scene · 1:21</small></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/fraternity.mp4" data-poster="assets/video/fraternity.jpg" data-ratio="608 / 1080" data-title="The Fraternity · trailer"><span class="no">04</span><img src="assets/video/fraternity.jpg" alt="" loading="lazy"><span><b>The Fraternity</b><small>as Kai Reidel · trailer · 1:34</small></span></button>
+      <button class="tab" aria-pressed="false" data-src="assets/video/passenger.mp4" data-poster="assets/video/passenger.jpg" data-ratio="1196 / 720" data-title="The Passenger"><span class="no">05</span><img src="assets/video/passenger.jpg" alt="" loading="lazy"><span><b>The Passenger</b><small>fashion film · dir. Adam Stevens · with Jayda Stephens · 0:52</small></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec known">
+  <p class="kicker">Known for</p>
+  <h2>Leading roles</h2>
+  <div class="cards">
+    <figure class="card"><img src="assets/posters/yes-mr-knight.webp" alt="Yes, Mr. Knight poster" loading="lazy"><b>Yes, Mr. Knight</b><small>as Mason Knight · 2024 + 2025</small></figure>
+    <figure class="card"><img src="assets/posters/take-me-back-to-the-night-we-met.webp" alt="Take Me Back to the Night We Met poster" loading="lazy"><b>Take Me Back to the Night We Met</b><small>as Aaron Lansing · 2026</small></figure>
+    <figure class="card"><img src="assets/posters/my-girl.webp" alt="My Girl poster" loading="lazy"><b>My Girl</b><small>as Tanner Taylor · 2025</small></figure>
+    <figure class="card"><img src="assets/posters/the-fraternity.webp" alt="The Fraternity poster" loading="lazy"><b>The Fraternity</b><small>as Kai Reidel · 2026</small></figure>
+  </div>
+</section>
+
+<section class="sec index" id="credits" data-in>
+  <div class="bgp" aria-hidden="true"><img src="assets/bg/light-table-800.webp" alt="" loading="lazy" data-par=".2"></div>
+  <p class="kicker">Contact sheet</p>
+  <h2>Index of credits</h2>
+  <div class="contact-strip" aria-label="Every series poster, as a contact sheet"><div class="track" data-contact data-slide="-1"></div></div>
+  <div class="strip"><h3>Series</h3><ul class="clist" data-credits="Series"></ul></div>
+  <div class="strip"><h3>Film, shorts &amp; coming up</h3><ul class="clist short" data-credits="Other"></ul></div>
+  <p class="credit-note">From IMDb · credits before 2025 are billed as Mark Vega · <a class="link" href="https://www.imdb.com/name/nm8746509/" rel="noopener">IMDb</a></p>
+</section>
+
+<footer data-in>
+  <div class="foot">
+    <div>
+      <div class="glow" aria-hidden="true"><i></i>Safelight on</div>
+      <p class="kicker">Casting &amp; bookings</p>
+      <h2>Mark<br>McClafferty</h2>
+      <p class="timer" aria-hidden="true">Exposure <b data-timer>00:08</b></p>
+      <div class="contact">
+        <a class="btn" href="https://www.imdb.com/name/nm8746509/" rel="noopener">Representation on IMDb</a>
+        <a class="link" href="https://www.instagram.com/markhmcclafferty/" rel="noopener">Message on Instagram</a>
+      </div>
+      <p class="contact-note">Based in Los Angeles. Agent and manager details are listed on his IMDbPro page.</p>
+    </div>
+    <div class="bench-wrap">
+    <div class="bench" aria-hidden="true">
+      <img src="assets/bg/enlarger.webp" alt="" loading="lazy">
+      <i class="beam"></i>
+      <div class="easel"><img src="assets/photos/suit-profile-800.webp" alt="" loading="lazy"></div>
+    </div>
+    <figure class="done"><img src="assets/photos/suit-profile-800.webp" alt="Mark McClafferty, black-and-white portrait in a grey suit" loading="lazy"><figcaption><span>14</span><span>for casting</span></figcaption></figure>
+    </div>
+  </div>
+  <p class="colophon">&copy; 2026 Mark McClafferty <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Mark McClafferty's official site</span></p>
+</footer>
+
+<script src="assets/credits.js"></script>
+<script>
+(() => {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const row = c => `<li><i>${esc(c.t)}</i><span>${c.r ? 'as ' + esc(c.r) : ''}${c.n ? ' · ' + c.n : ''}${c.k !== 'Series' ? ' · ' + c.k : ''}</span><em>${c.y === 'Upcoming' ? 'Soon' : c.y}</em></li>`;
+  document.querySelector('[data-credits="Series"]').innerHTML = CREDITS.filter(c => c.k === 'Series' && c.y !== 'Upcoming').map(row).join('');
+  document.querySelector('[data-credits="Other"]').innerHTML = CREDITS.filter(c => c.k !== 'Series' || c.y === 'Upcoming').map(row).join('');
+  /* Phones: the series list starts at ten rows, with a button for the rest */
+  (() => { const ul = document.querySelector('[data-credits="Series"]'), n = ul.children.length; if (n <= 12) return;
+    ul.classList.add('clip'); const b = document.createElement('button'); b.className = 'more-credits'; b.type = 'button';
+    b.textContent = `Show all ${n} series`; b.onclick = () => { ul.classList.remove('clip'); b.remove(); }; ul.after(b); })();
+
+  /* Contact strip: every poster; the four leading roles circled in grease pencil */
+  const picks = new Set(['yes-mr-knight', 'take-me-back-to-the-night-we-met', 'my-girl', 'the-fraternity']);
+  const GP = '<svg class="gp" viewBox="0 0 100 150" preserveAspectRatio="none"><path pathLength="100" d="M56 6 C88 4 98 40 96 78 C94 122 72 146 46 145 C16 143 4 112 5 74 C6 34 22 8 60 9"/></svg>';
+  const frames = CREDITS.filter(c => c.p).map((c, i) => { const mk = picks.has(c.p);
+    return `<figure class="fr${mk ? ' mk' : ''}"><img src="assets/posters/${c.p}-300.webp" alt="${esc(c.t)} poster" loading="lazy">${mk ? GP + '<span class="tick">✓</span>' : ''}<figcaption>${String(i + 1).padStart(2, '0')}A · ${c.y}</figcaption></figure>`; }).join('');
+  /* two copies: the strip wraps round, so it is never empty however far it has slid */
+  document.querySelector('[data-contact]').innerHTML = `<div class="set">${frames}</div><div class="set" aria-hidden="true">${frames}</div>`;
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Pegs: the wire is a quadratic sag (M0 y0 Q500 yc 1000 y0, 40px tall), so each print hangs at the wire's height where its peg is */
+  const wires = [...document.querySelectorAll('.wire')].map(w => { const n = w.querySelector('path').getAttribute('d').match(/-?\d+(\.\d+)?/g).map(Number);
+    return { w, row: w.querySelector('.row'), hangs: [...w.querySelectorAll('.hang')], y0: n[1], yc: n[3], dir: parseFloat(w.dataset.speed) < 0 ? -1 : 1 }; });
+  const slides = [...document.querySelectorAll('[data-slide]')], pars = [...document.querySelectorAll('[data-par]')];
+  const prog = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, 1 - (r.top + r.height) / (innerHeight + r.height))); };
+  let ticking = false;
+  const move = () => {
+    ticking = false;
+    wires.forEach(o => {
+      const r = o.w.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      let x = 0;
+      if (!reduce) { const span = Math.max(0, o.row.scrollWidth - innerWidth), p = prog(o.w); x = o.dir < 0 ? -span * p : -span * (1 - p); }
+      o.row.style.transform = `translate3d(${x}px, 0, 0)`;
+      o.hangs.forEach(h => { const t = Math.min(1, Math.max(0, (h.offsetLeft + h.offsetWidth / 2 + x) / r.width));
+        const y = (1 - t) * (1 - t) * o.y0 + 2 * (1 - t) * t * o.yc + t * t * o.y0; h.style.marginTop = (y - 11) + 'px'; });
+    });
+    if (reduce) return;
+    slides.forEach(el => { const r = el.parentNode.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const w = el.firstElementChild.offsetWidth || 1, d = (innerHeight - r.top) * 1.1;
+      el.style.transform = `translate3d(${-(((d % w) + w) % w)}px, 0, 0)`; });
+    pars.forEach(im => { const r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      im.style.transform = `translate3d(0, ${(r.top + r.height / 2 - innerHeight / 2) * -parseFloat(im.dataset.par)}px, 0)` + (im.hasAttribute('data-flip') ? ' scaleX(-1)' : ''); });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  addEventListener('resize', move); addEventListener('load', move); move();
+  document.querySelectorAll('[data-flip]').forEach(im => { if (!im.style.transform) im.style.transform = 'scaleX(-1)'; });
+
+  /* Footer: when it comes into view, count the exposure down, then lights out (safelight stays on) */
+  const foot = document.querySelector('footer'), timer = document.querySelector('[data-timer]');
+  new MutationObserver((m, mo) => { if (!foot.classList.contains('in')) return; mo.disconnect();
+    if (reduce) { timer.textContent = '00:00'; foot.classList.add('out'); return; }
+    let n = 8; const id = setInterval(() => { n--; timer.textContent = '00:0' + n; if (!n) { clearInterval(id); foot.classList.add('out'); } }, 1000);
+  }).observe(foot, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script src="assets/mark.js" defer></script>
+<script src="assets/picker.js" defer></script>
+</body>
+</html>

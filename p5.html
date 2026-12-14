@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mark McClafferty · website concept</title>
+<meta name="description" content="Website concept for Mark McClafferty, actor. Not his official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;700&family=Caveat:wght@500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/hands-hair.webp" fetchpriority="high">
+<!-- Package 4 · Silver to Gold (P1 Silver at the top, P2 Golden Hour at the bottom, a slow fade between).
+     The page starts as Package 1, pure darkroom: black, silver paper, safelight red, Instrument Serif + mono, square buttons.
+     It ends as Package 2, golden sunshine: gold sky, Fraunces italic + Figtree + Caveat, brick-red pill buttons, postcards, the sun.
+     In between, one continuous background ramp (each section runs from the colour above it to the colour below it), and the kit
+     changes hands section by section: toner → projector → dawn (the crossover) → credits on a sunlit LA wall → golden-hour bookings.
+     Round 6 (2026-12-13): Daylight + the credits poster strip removed; bookings redone as three options (A tower / B postcard / C boulevard). -->
+<style>
+  :root {
+    --gutter: clamp(18px, 5vw, 84px);
+    /* P1 kit */
+    --display: "Instrument Serif", "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --pencil: "Nanum Pen Script", cursive;
+    /* P2 kit */
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+    --hand: "Caveat", cursive;
+    --ink: #2e160c; --cream: #fff3e2; --brick: #b8321a;
+  }
+  * { box-sizing: border-box; }
+  html { background: #0c0c0c; scroll-behavior: smooth; }
+  html.at-end { background: #6d4330; }
+  body { margin: 0; font: 400 17px/1.6 var(--text); -webkit-font-smoothing: antialiased; background: #0c0c0c; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+
+  /* Each section paints its slice of the ramp: --b1 at its top, --b2 at its bottom (the next section starts where this one ends). */
+  .sec, .toner, footer { background: linear-gradient(180deg, var(--b1), var(--b2)); }
+  /* Two inks. Dark sections: silver paper on black (P1). Light sections: deep tan on gold (P2). */
+  .dark  { --fg: #ecebe6; --dim: rgba(236,235,230,.62); color: var(--fg); }
+  .light { --fg: var(--ink); --dim: rgba(46,22,12,.7); color: var(--fg); font-family: var(--sans); }
+  .sec { padding: clamp(80px, 10vw, 150px) var(--gutter); position: relative; isolation: isolate; }
+  .bgp { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+         -webkit-mask: linear-gradient(180deg, transparent 0, #000 20%, #000 74%, transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 20%, #000 74%, transparent 100%); }
+  .bgp img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* headings + kickers: P1 at the top … P2 at the bottom */
+  h2 { margin: 0 0 .45em; }
+  .dark h2 { font: 400 clamp(46px, 6.4vw, 96px)/.92 var(--display); letter-spacing: -.005em; }
+  .dark h2 i { color: #f0c27a; }
+  .dawn h2 { font: 400 clamp(46px, 6.2vw, 92px)/.95 var(--serif); letter-spacing: -.02em; }
+  .light h2 { font: italic 400 clamp(44px, 6vw, 88px)/1 var(--serif); letter-spacing: -.015em; }
+  .kicker { margin: 0 0 18px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; }
+  .dark .kicker { font: 500 12px/1 var(--mono); letter-spacing: .2em; color: var(--dim); }
+  .dark .kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #d93a2b); box-shadow: 0 0 14px var(--accent, #d93a2b); }
+  .light .kicker { font: 700 12px/1 var(--sans); letter-spacing: .22em; opacity: .74; }
+
+  /* clickables: P1 = safelight red, square; P2 = brick pill */
+  .btn { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 10px; }
+  .dark .btn { padding: 15px 24px; background: #d93a2b; color: #fff; font: 700 13px/1 var(--text); letter-spacing: .12em; text-transform: uppercase; border-radius: 2px; box-shadow: 0 0 40px rgba(217,58,43,.4); }
+  .light .btn { padding: 15px 26px; border-radius: 999px; background: var(--brick); color: var(--cream); font: 700 14px/1 var(--sans); letter-spacing: .05em; box-shadow: 0 12px 34px rgba(120,30,10,.32); }
+  .light .btn.ghost { background: transparent; color: var(--brick); box-shadow: inset 0 0 0 1.5px var(--brick); }
+
+  /* ---------- 1 · Hero: pure Package 1. The print develops in the tray. One hairline of gold at the door. ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 600px; overflow: hidden; background: #0c0c0c; isolation: isolate; color: #ecebe6; }
+  .print { position: absolute; top: 0; right: clamp(0px, 8vw, 150px); bottom: 0; width: min(60vw, calc(var(--screen, 100svh) * .82)); z-index: 1;
+           -webkit-mask: linear-gradient(90deg, transparent 0, #000 34%, #000 80%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 34%, #000 80%, transparent 100%); }
+  .print img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; animation: develop 1.3s .1s cubic-bezier(.3, .6, .2, 1) both; }
+  @keyframes develop { 0% { filter: brightness(2.4) contrast(.2) blur(2px); opacity: .25; } 25% { opacity: 1; } 55% { filter: brightness(1.4) contrast(.62) blur(.6px); } 100% { filter: none; } }
+  .tray { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+          background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.10) 45%, transparent 60%) 0 0 / 260% 100%; animation: tray 1.5s .1s ease-out both; }
+  @keyframes tray { 0% { opacity: .9; background-position: 120% 0; } 100% { opacity: 0; background-position: -60% 0; } }
+  .rake { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: soft-light;
+          background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.55) 48%, transparent 58%) 0 0 / 300% 100%; background-position: 140% 0;
+          animation: rake 2.6s 1.3s cubic-bezier(.45, 0, .2, 1) both; }
+  @keyframes rake { from { background-position: 140% 0; } to { background-position: -40% 0; } }
+  .safe-glow { position: absolute; left: -10%; top: -20%; width: 60%; height: 80%; z-index: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(217,58,43,.16), transparent); }
+  /* the only warm thing on the first screen: a hairline of light under the door at the right edge */
+  .crack { position: absolute; right: 0; top: 10%; bottom: 0; width: 2px; z-index: 3; pointer-events: none; transform-origin: 50% 100%;
+           background: linear-gradient(180deg, transparent, #ffd48a 35%, #fff0cc 75%, #ffc265); box-shadow: 0 0 16px 3px rgba(255,190,100,.45);
+           animation: crack 1.4s 2.6s cubic-bezier(.3,.6,.2,1) both; }
+  @keyframes crack { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: .9; } }
+  .hero-copy { position: absolute; left: var(--gutter); bottom: clamp(48px, calc(var(--screen, 100svh) * .09), 110px); z-index: 4; max-width: 58vw; }
+  .name { margin: 0; font: 400 clamp(72px, 12vw, 200px)/.8 var(--display); letter-spacing: -.01em; text-transform: uppercase; color: #ecebe6; animation: fadein .7s .15s ease both; }
+  .name span { display: block; }
+  .name span + span { font-size: .62em; letter-spacing: .01em; margin-top: .08em; }
+  .name .lit { background: linear-gradient(115deg, #ecebe6 40%, #fff 50%, #ecebe6 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+               background-position: 140% 0; animation: rake 2.6s 1.5s cubic-bezier(.45, 0, .2, 1) both; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 34px; animation: fadein .7s .6s ease both; }
+  .hero-row p { margin: 0; font: 400 13px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(236,235,230,.66); }
+  .hero .kicker { position: absolute; top: 26px; left: var(--gutter); z-index: 4; margin: 0; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .14; z-index: 5;
+           background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E") 0 0 / 300px 300px; }
+
+  /* ---------- 2 · The toner (still Package 1): a pinned bench; prints slide across and tone silver → gold ---------- */
+  .toner { --b1: #0c0c0c; --b2: #100d0b; height: calc(var(--screen, 100svh) * 3.2); position: relative; }
+  .toner .pin { position: sticky; top: 0; height: var(--screen, 100svh); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: center; }
+  .toner .bgp { inset: -6% 0; }
+  .toner .bgp img { object-position: 50% 60%; opacity: .6; will-change: transform; }
+  .toner .bgp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), transparent 40%); }
+  .toner-head { padding: 0 var(--gutter); position: relative; z-index: 2; }
+  .toner-head h2 { margin-bottom: .2em; }
+  .track { display: flex; align-items: center; gap: clamp(28px, 4vw, 70px); padding: 2vh var(--gutter) 0 55vw; width: max-content; will-change: transform; }
+  .tp { flex: none; margin: 0; width: var(--w, 300px); transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); background: #ecebe6; padding: 10px 10px 36px; position: relative;
+        box-shadow: 0 30px 60px rgba(0,0,0,.6); transition: background .6s; }
+  .tp .ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+  .tp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tp img.au { opacity: var(--a, 0); }
+  .tp figcaption { position: absolute; left: 12px; right: 12px; bottom: 7px; font: 400 22px/1 var(--pencil); color: #3b3a37; display: flex; justify-content: space-between; }
+  .tp.toned { background: #f6ead2; }
+  /* the hint sits under the heading, clear of the prints sliding past */
+  .toner .hint { margin: 0; font: 400 12px var(--mono); letter-spacing: .1em; color: var(--dim); }
+
+  /* ---------- 3 · Scenes (Package 1 kit, first warmth): the projector throws a warm beam; reels as a film strip ---------- */
+  .scenes { --b1: #100d0b; --b2: #24160d; --accent: #dc4a2a; min-height: var(--screen, 100svh); overflow: hidden; }
+  .scenes .bgp img { object-position: 0 50%; opacity: .95; }
+  .scenes .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 1.05fr); gap: clamp(24px, 4vw, 70px); align-items: center; }
+  .scenes .side { align-self: start; }
+  .beam-pool { position: relative; display: grid; place-items: center; padding: clamp(18px, 3vw, 44px); }
+  /* the screen sits down in the beam's path, centred on where the projector light lands */
+  /* (a transform, not a margin: the projector photo covers the section, so changing the section's height would move the beam too) */
+  /* the script sets --drop so the play button sits level with the lens, where the light leaves the projector (natural 295,378 in the 1344×756 photo) */
+  @media (min-width: 981px) { .beam-pool { --drop: clamp(180px, 14vw, 260px); transform: translateY(var(--drop)); margin-bottom: calc(var(--drop) * .5); } }
+  /* trim the photo's headroom: the backdrop starts above the section, so the dark wall over the top reel is cut */
+  @media (min-width: 981px) { .scenes .bgp { top: -10%; } }
+  .beam-pool::before { content: ""; position: absolute; inset: -12% -10%; z-index: -1; background: radial-gradient(ellipse closest-side, rgba(255,196,110,.3), rgba(255,160,70,.08) 60%, transparent); }
+  .screen-frame { --ratio: 608 / 1080; position: relative; aspect-ratio: var(--ratio); width: min(100%, calc(var(--screen, 100svh) * .64 * var(--ratio))); background: #000; overflow: hidden; transition: width .4s ease;
+                  box-shadow: 0 0 0 1px rgba(255,214,150,.35), 0 0 60px rgba(255,180,90,.24), 0 40px 80px rgba(0,0,0,.6); }
+  .screen-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer;
+               box-shadow: 0 0 40px rgba(220,74,42,.45); transition: transform .2s, opacity .3s; display: grid; place-items: center; }
+  .screen-go svg { width: 22px; margin-left: 5px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(transparent, rgba(0,0,0,.8)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 500 12px var(--mono); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 4px; background: rgba(255,255,255,.25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: #f0b048; }
+  .rc-time { font: 400 12px var(--mono); color: rgba(255,255,255,.75); }
+  .now { margin: 18px 0 0; font: 400 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: center; }
+  .now span { color: var(--fg); }
+  .film { margin: clamp(30px, 4vw, 56px) calc(var(--gutter) * -1) 0; padding: 26px var(--gutter); background: rgba(20,13,7,.88); position: relative; overflow-x: auto; scrollbar-width: none;
+          --holes: repeating-linear-gradient(90deg, transparent 0 14px, rgba(0,0,0,.85) 14px 26px, transparent 26px 40px); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .film::-webkit-scrollbar { display: none; }
+  .film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 9px; background: var(--holes); }
+  .film::before { top: 8px; } .film::after { bottom: 8px; }
+  .film .tabs { display: grid; grid-template-columns: repeat(5, minmax(190px, 1fr)); gap: 12px; min-width: 980px; }
+  .tab { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; text-align: left; padding: 10px; border: 1px solid rgba(255,214,150,.14); cursor: pointer;
+         background: rgba(255,214,150,.03); color: var(--fg); font: inherit; transition: background .2s, border-color .2s; }
+  .tab img { width: 58px; height: 58px; object-fit: cover; filter: grayscale(.6); }
+  .tab b { display: block; font: 400 22px/1 var(--display); }
+  .tab small { display: block; font: 400 11px/1.35 var(--mono); color: var(--dim); margin-top: 5px; }
+  .tab:hover { background: rgba(255,214,150,.08); }
+  .tab.on { border-color: var(--accent); background: rgba(255,190,110,.1); }
+  .tab.on small::before { content: "▶ now showing · "; color: var(--accent); }
+  .tab.on img { filter: none; }
+
+  /* ---------- 4 · Dawn: the crossover. The heading sits in the dark under the door; the ramp brightens to orange beneath the prints. ---------- */
+  .dawn { --b1: #24160d; --b2: #dc8c42; --accent: #f08a3a; overflow: hidden; }
+  .dawn .bgp { -webkit-mask: linear-gradient(180deg, transparent 0, #000 16%, #000 46%, transparent 80%); mask: linear-gradient(180deg, transparent 0, #000 16%, #000 46%, transparent 80%); }
+  .dawn .bgp img { object-position: 60% 50%; opacity: .85; will-change: transform; }
+  .dawn h2 { color: #f6ead6; }
+  .dawn h2 { margin-bottom: clamp(30px, 3.6vw, 50px); }
+  /* half print, half postcard: the darkroom's pushpin and paper, the golden hour's serif and handwriting */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.4vw, 34px); max-width: 1180px; }
+  .card { margin: 0; background: #f7ecd8; padding: 10px 10px 16px; color: var(--ink); border-radius: 2px; box-shadow: 0 26px 54px rgba(40,16,4,.5); transform: rotate(var(--t, 0deg)); transition: transform .3s; position: relative; }
+  .card::before { content: ""; position: absolute; top: -7px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; z-index: 2;
+                  background: radial-gradient(circle at 35% 35%, #fff1c9, #b88a3c 60%, #5c4018); box-shadow: 0 3px 5px rgba(0,0,0,.55); }
+  .card:nth-child(1) { --t: -1.2deg; } .card:nth-child(2) { --t: .8deg; margin-top: 26px; } .card:nth-child(3) { --t: -.6deg; } .card:nth-child(4) { --t: 1.3deg; margin-top: 18px; }
+  .card:hover { transform: rotate(0) translateY(-4px); }
+  .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+  .card b { display: block; font: italic 500 22px/1.1 var(--serif); margin-top: 12px; }
+  .card small { display: block; font: 500 22px/1.05 var(--hand); color: #8a3a1c; margin-top: 4px; }
+
+  /* ---------- 5 · Credits, on a sunlit LA wall: palm shadows on warm stucco (Gemini), held still behind the list as it scrolls ---------- */
+  .index { --b1: #dc8c42; --b2: #b97f5c; }
+  .wallbg { position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: inset(0);
+            -webkit-mask: linear-gradient(180deg, transparent 0, #000 min(380px, 30%)); mask: linear-gradient(180deg, transparent 0, #000 min(380px, 30%)); }
+  .wallbg img { position: sticky; top: 0; width: 100%; height: var(--screen, 100svh); object-fit: cover; object-position: 70% 40%; filter: saturate(1.12) brightness(1.06); }
+  .index .credit-cols h3 { border-color: rgba(46,22,12,.3); }
+  .index .clist li { border-color: rgba(46,22,12,.14); }
+  .credit-cols { display: grid; gap: clamp(46px, 5vw, 70px); }
+  .credit-cols h3 { font: 700 12px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(46,22,12,.22); }
+  .clist { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: clamp(24px, 4vw, 56px); }
+  .clist li { break-inside: avoid; display: grid; grid-template-columns: 1fr auto; gap: 1px 14px; padding: 9px 0; border-bottom: 1px solid rgba(46,22,12,.1); }
+  .clist i { font: italic 400 19px/1.25 var(--serif); }
+  .clist span { font-size: 13px; color: var(--dim); }
+  .clist em { grid-column: 2; grid-row: 1; font-style: normal; font-size: 12px; color: var(--dim); align-self: center; }
+  .credit-note { margin: 22px 0 0; font-size: 13px; color: var(--dim); }
+  .credit-note a { color: var(--brick); font-weight: 700; text-underline-offset: 4px; }
+  .more-credits { display: none; }
+
+  /* ---------- 6 · Casting & bookings, golden hour in California: the lifeguard tower at sunset ---------- */
+  footer { position: relative; overflow: hidden; isolation: isolate; color: var(--fg); background: #b97f5c; }
+  .bk { position: relative; min-height: var(--screen, 100svh); padding: clamp(80px, 9vw, 130px) var(--gutter) calc(34px + env(safe-area-inset-bottom)); isolation: isolate; }
+  .bk-a { display: flex; flex-direction: column; }
+  footer h2 { font-size: clamp(58px, 8.4vw, 132px); line-height: .9; margin-bottom: .32em; }
+  .contact { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+  .contact-note { margin: 22px 0 0; font-size: 15px; max-width: 44ch; color: var(--dim); }
+  .sign { margin: 30px 0 0; font: 500 clamp(26px, 2.4vw, 34px)/1.1 var(--hand); color: #8a3a1c; }
+  .colophon { margin: auto 0 0; padding-top: clamp(46px, 6vw, 80px); font-size: 13px; color: var(--dim); }
+  .built-by { display: inline-block; font-size: 12px; letter-spacing: .02em; opacity: .9; padding-left: 12px; margin-left: 8px; border-left: 1px solid rgba(46,22,12,.25); }
+  .built-by a { color: inherit; text-underline-offset: 3px; }
+  .ph-full { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+  .ph-full img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* A · The lifeguard tower: the sun goes down behind the tower; the page ends on the sand */
+  .bk-a { justify-content: center; }
+  .bk-a .ph-full { -webkit-mask: linear-gradient(180deg, transparent 0, #000 18%); mask: linear-gradient(180deg, transparent 0, #000 18%); }
+  .bk-a .ph-full img { object-position: 62% 50%; transform: scale(1.08); transition: transform 6s cubic-bezier(.2,.6,.2,1); }
+  footer.in .bk-a .ph-full img { transform: none; }
+  .bk-a::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+                  background: linear-gradient(90deg, rgba(255,226,180,.62), rgba(255,226,180,.18) 46%, transparent 62%); }
+  .bk-a .glow { position: absolute; z-index: -1; left: var(--sx, 62%); top: var(--sy, 45%); width: 46vw; aspect-ratio: 1; margin: -23vw 0 0 -23vw; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+                background: radial-gradient(closest-side, rgba(255,236,190,.55), rgba(255,190,110,.16) 45%, transparent); animation: breathe 6s ease-in-out infinite alternate; }
+  @keyframes breathe { from { opacity: .55; transform: scale(.94); } to { opacity: 1; transform: scale(1.04); } }
+  .bk-a .copy { max-width: 600px; }
+  .bk-a .kicker { font-size: clamp(18px, 1.6vw, 23px); letter-spacing: .2em; opacity: 1; margin-bottom: 14px; }
+  .bk-a .contact-note { font-size: 17px; line-height: 1.55; font-weight: 500; color: var(--ink); text-shadow: 0 1px 14px rgba(255,236,205,.85); }
+  .bk-a .copy > * { opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  footer.in .bk-a .copy > * { opacity: 1; transform: none; }
+  footer.in .bk-a .copy > :nth-child(2) { transition-delay: .15s; } footer.in .bk-a .copy > :nth-child(3) { transition-delay: .3s; }
+  footer.in .bk-a .copy > :nth-child(4) { transition-delay: .45s; } footer.in .bk-a .copy > :nth-child(5) { transition-delay: 1.2s; }
+
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(12, 8, 4, .95); }
+  .lightbox img { max-height: 88vh; max-width: 88vw; }
+  .lightbox button { position: fixed; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(251,232,200,.3); background: rgba(20,13,7,.85); color: #fbe8c8; font-size: 26px; line-height: 1; cursor: pointer; }
+  .lb-prev { left: 16px; top: 50%; } .lb-next { right: 16px; top: 50%; } .lb-close { top: 16px; right: 16px; }
+
+  @media (max-width: 980px) {
+    .scenes .wrap { grid-template-columns: 1fr; }
+    .film { overflow: visible; }
+    .film .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+    .scenes .bgp img { object-position: 8% 50%; opacity: .55; }
+    .cards { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+    .clist { columns: 2; }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: 520px; }
+    .print { top: -16%; bottom: 16%; right: 0; width: 100%; -webkit-mask: linear-gradient(0deg, transparent 0, #000 42%); mask: linear-gradient(0deg, transparent 0, #000 42%); }
+    .print img { object-position: 50% 30%; }
+    .hero-copy { max-width: none; right: var(--gutter); bottom: 40px; }
+    .name { font-size: clamp(60px, 19vw, 96px); }
+    .hero-row p { font-size: 11px; }
+    .track { padding-left: 70vw; }
+    .film .tabs { grid-template-columns: 1fr; }
+    .tp { width: calc(var(--w, 300px) * .7); }
+    .clist { columns: 1; }
+    .clist.clip li:nth-child(n+11) { display: none; }
+    .more-credits { display: block; margin: 18px 0 4px; padding: 14px 24px; border: 1.5px solid var(--brick); border-radius: 999px; background: transparent; color: var(--brick);
+                    font: 700 13px var(--sans); letter-spacing: .08em; cursor: pointer; }
+    .bk-a::before { background: linear-gradient(180deg, rgba(255,226,180,.1), rgba(255,226,180,.7) 70%); }
+    .bk-a .ph-full img { object-position: 74% 50%; }
+    .bk-a .glow { width: 90vw; margin: -45vw 0 0 -45vw; }
+    .bk-a { justify-content: flex-end; }
+    .built-by { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+    /* phones: the held wall and the bookings fill the screen with the toolbar tucked away too (--lvh), no strip of the section colour under them */
+    .wallbg img, .toner .pin { height: max(var(--screen, 100svh), var(--lvh, 100lvh)); }
+    /* the bench is centred in the first screen, not in the taller full-screen pin */
+    .toner .pin { padding-bottom: max(0px, calc(var(--lvh, 100lvh) - var(--screen, 100lvh))); }
+    .bk { min-height: max(var(--screen, 100svh), var(--lvh, 100lvh)); }
+    /* the concept picker bar pads the footer's foot on phones (picker.js): take that room inside the beach instead, so the footer is exactly one screen
+       and no strip of the footer colour shows under the photo (drop the 84px if the picker is removed) */
+    footer#bookings { padding-bottom: 0 !important; }
+    .bk { padding-top: 56px; padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+    .bk .colophon { padding-top: 30px; }
+    footer h2 { font-size: clamp(46px, 15vw, 58px); }
+    .bk .sign { margin-top: 20px; }
+    /* Scenes on phones: a tall Gemini projector (projector-tall, 756×1344) instead of a crop of the wide one. The projector sits on its shelf top right,
+       the heading sits in its beam, the player below; the photo fades into the section colour under the player */
+    .scenes { padding-top: 46vw; }
+    .scenes .bgp { bottom: auto; height: calc(100vw * 1344 / 756); background: url("assets/bg/projector-tall.webp") 50% 0 / 100% auto no-repeat;
+                   -webkit-mask: linear-gradient(180deg, transparent 0, #000 9%, #000 72%, transparent); mask: linear-gradient(180deg, transparent 0, #000 9%, #000 72%, transparent); }
+    .scenes .bgp img { display: none; }
+    .scenes .side .kicker, .scenes .side h2 { text-shadow: 0 1px 18px rgba(0,0,0,.55); }
+  }
+  @media (pointer: coarse) { .credit-note a { display: inline-block; padding: 12px 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+<script>
+  // Phones: pin the hero to the first screen height in px (in-app browsers resize svh as the toolbar hides).
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh';
+    /* the whole physical screen in CSS px (portrait or landscape): Firefox/Chrome on iOS never grow lvh when their bars tuck away,
+       and the page shows under the see-through top bar, so backdrops + bookings are sized to the screen itself */
+    const full = () => { const a = screen.width || 0, b = screen.height || 0; return innerWidth > innerHeight ? Math.min(a, b) : Math.max(a, b); };
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px');
+      /* the toolbar-hidden height (lvh), read once like --screen: backdrops + the bookings fill the whole screen when the toolbar tucks away */
+      if (document.body) { document.body.append(probe); r.style.setProperty('--lvh', Math.max(innerHeight, probe.offsetHeight, full()) + 'px'); probe.remove(); } };
+    pin(); addEventListener('resize', pin); addEventListener('DOMContentLoaded', () => { w = 0; pin(); }); })();
+</script>
+</head>
+<body>
+
+<header class="hero dark" id="top">
+  <p class="kicker"><i></i>Darkroom</p>
+  <div class="safe-glow" aria-hidden="true"></div>
+  <div class="print"><img src="assets/photos/hands-hair.webp" srcset="assets/photos/hands-hair-800.webp 800w, assets/photos/hands-hair.webp 1440w" sizes="(max-width:700px) 100vw, 60vw"
+       alt="Mark McClafferty, black-and-white portrait, hands in his hair" fetchpriority="high"></div>
+  <div class="tray" aria-hidden="true"></div>
+  <div class="rake" aria-hidden="true"></div>
+  <div class="crack" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1 class="name"><span class="lit">Mark</span><span class="lit">McClafferty</span></h1>
+    <div class="hero-row">
+      <a class="btn" href="#screen"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg>Watch the scenes</a>
+      <p>Lead in 40 series · Los Angeles</p>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+</header>
+
+<section class="toner dark" data-toner>
+  <div class="pin">
+    <div class="bgp" aria-hidden="true"><img src="assets/bg/toning-bench.webp" srcset="assets/bg/toning-bench-800.webp 800w, assets/bg/toning-bench.webp 1344w" sizes="100vw" alt="" loading="lazy" data-par=".12"></div>
+    <div class="toner-head"><p class="kicker"><i></i>In the toner</p><h2>Portraits</h2><p class="hint">Tap any print to see it full size.</p></div>
+    <div class="track" data-gallery>
+      <figure class="tp" style="--w:280px;--y:-30px;--r:-1.2deg"><div class="ph"><img src="assets/photos/jacket-bw-800.webp" data-full="assets/photos/jacket-bw.webp" alt="Leather jacket and open shirt, black and white" loading="lazy"><img class="au" src="assets/photos/jacket-bw-gold-800.webp" alt="" aria-hidden="true" loading="lazy"></div><figcaption><span>01</span><span>keeper</span></figcaption></figure>
+      <figure class="tp" style="--w:330px;--y:40px;--r:.8deg"><div class="ph"><img src="assets/photos/turtleneck-sea-800.webp" data-full="assets/photos/turtleneck-sea.webp" alt="Turtleneck on the beach" loading="lazy"><img class="au" src="assets/photos/turtleneck-sea-gold-800.webp" alt="" aria-hidden="true" loading="lazy"></div><figcaption><span>02</span><span>the coast</span></figcaption></figure>
+      <figure class="tp" style="--w:250px;--y:-50px;--r:-.6deg"><div class="ph"><img src="assets/photos/stairs-800.webp" data-full="assets/photos/stairs.webp" alt="Silhouette on a stairway" loading="lazy" style="object-position:40% 50%"><img class="au" src="assets/photos/stairs-gold-800.webp" alt="" aria-hidden="true" loading="lazy" style="object-position:40% 50%"></div><figcaption><span>03</span><span></span></figcaption></figure>
+      <figure class="tp" style="--w:310px;--y:20px;--r:1.1deg"><div class="ph"><img src="assets/photos/suit-chair-800.webp" data-full="assets/photos/suit-chair.webp" alt="Seated in a grey suit" loading="lazy"><img class="au" src="assets/photos/suit-chair-gold-800.webp" alt="" aria-hidden="true" loading="lazy"></div><figcaption><span>04</span><span></span></figcaption></figure>
+      <figure class="tp" style="--w:270px;--y:-20px;--r:-1deg"><div class="ph"><img src="assets/photos/shadow-bw-800.webp" data-full="assets/photos/shadow-bw.webp" alt="Half in shadow, jacket over one shoulder" loading="lazy"><img class="au" src="assets/photos/shadow-bw-gold-800.webp" alt="" aria-hidden="true" loading="lazy"></div><figcaption><span>05</span><span>2 min</span></figcaption></figure>
+      <figure class="tp" style="--w:320px;--y:46px;--r:.6deg"><div class="ph"><img src="assets/photos/turtleneck-bw-800.webp" data-full="assets/photos/turtleneck-bw.webp" alt="Black turtleneck by the sea" loading="lazy"><img class="au" src="assets/photos/turtleneck-bw-gold-800.webp" alt="" aria-hidden="true" loading="lazy"></div><figcaption><span>06</span><span></span></figcaption></figure>
+      <figure class="tp" style="--w:260px;--y:-36px;--r:-.8deg"><div class="ph"><img src="assets/photos/jacket-walk-800.webp" data-full="assets/photos/jacket-walk.webp" alt="Jacket, walking" loading="lazy"><img class="au" src="assets/photos/jacket-walk-gold-800.webp" alt="" aria-hidden="true" loading="lazy"></div><figcaption><span>07</span><span></span></figcaption></figure>
+      <figure class="tp" style="--w:340px;--y:14px;--r:1deg"><div class="ph"><img src="assets/photos/blazer-sky-800.webp" data-full="assets/photos/blazer-sky.webp" alt="Blazer under a white canopy" loading="lazy" style="object-position:30% 50%"><img class="au" src="assets/photos/blazer-sky-gold-800.webp" alt="" aria-hidden="true" loading="lazy" style="object-position:30% 50%"></div><figcaption><span>08</span><span>gold</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec scenes dark" id="screen">
+  <div class="bgp" aria-hidden="true"><img src="assets/bg/projector.webp" srcset="assets/bg/projector-800.webp 800w, assets/bg/projector.webp 1344w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap" data-screen>
+    <div class="side"><p class="kicker"><i></i>On the projector</p><h2>Scenes</h2></div>
+    <div class="beam-pool">
+      <div class="screen-frame">
+        <video src="assets/video/knight.mp4" poster="assets/video/knight.jpg" preload="none" playsinline></video>
+        <button class="screen-go" aria-label="Play Yes, Mr. Knight"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+      </div>
+      <p class="now">Now showing · <span data-now>Yes, Mr. Knight</span></p>
+    </div>
+    <div class="film" style="grid-column:1 / -1">
+      <div class="tabs">
+        <button class="tab on" aria-pressed="true" data-src="assets/video/knight.mp4" data-poster="assets/video/knight.jpg" data-ratio="608 / 1080" data-title="Yes, Mr. Knight"><img src="assets/video/knight.jpg" alt="" loading="lazy"><span><b>Yes, Mr. Knight</b><small>as Mason Knight · the ballroom · 1:08</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/knight-2.mp4" data-poster="assets/video/knight-2.jpg" data-ratio="608 / 1080" data-title="Yes, Mr. Knight · scene two"><img src="assets/video/knight-2.jpg" alt="" loading="lazy"><span><b>Scene two</b><small>Yes, Mr. Knight · 1:08</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/monologue.mp4" data-poster="assets/video/monologue.jpg" data-ratio="1 / 1" data-title="Monologue"><img src="assets/video/monologue.jpg" alt="" loading="lazy"><span><b>Monologue</b><small>an emotional scene · 1:21</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/fraternity.mp4" data-poster="assets/video/fraternity.jpg" data-ratio="608 / 1080" data-title="The Fraternity · trailer"><img src="assets/video/fraternity.jpg" alt="" loading="lazy"><span><b>The Fraternity</b><small>as Kai Reidel · trailer · 1:34</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/passenger.mp4" data-poster="assets/video/passenger.jpg" data-ratio="1196 / 720" data-title="The Passenger"><img src="assets/video/passenger.jpg" alt="" loading="lazy"><span><b>The Passenger</b><small>fashion film · dir. Adam Stevens · 0:52</small></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dawn dark">
+  <div class="bgp" aria-hidden="true"><img src="assets/bg/door-ajar.webp" srcset="assets/bg/door-ajar-800.webp 800w, assets/bg/door-ajar.webp 1344w" sizes="100vw" alt="" loading="lazy" data-par=".14"></div>
+  <p class="kicker"><i></i>Known for</p>
+  <h2>Leading roles</h2>
+  <div class="cards">
+    <figure class="card"><img src="assets/posters/yes-mr-knight.webp" alt="Yes, Mr. Knight poster" loading="lazy"><b>Yes, Mr. Knight</b><small>as Mason Knight · 2024 + 2025</small></figure>
+    <figure class="card"><img src="assets/posters/arresting-my-mafia-ex.webp" alt="Arresting My Mafia Ex poster" loading="lazy"><b>Arresting My Mafia Ex</b><small>as Federico · 2025</small></figure>
+    <figure class="card"><img src="assets/posters/my-girl.webp" alt="My Girl poster" loading="lazy"><b>My Girl</b><small>as Tanner Taylor · 2025</small></figure>
+    <figure class="card"><img src="assets/posters/from-gold-digger-to-his-lucky-charm.webp" alt="From Gold Digger to His Lucky Charm poster" loading="lazy"><b>From Gold Digger to His Lucky Charm</b><small>as Beckett Gray · 2025</small></figure>
+  </div>
+</section>
+
+<section class="sec index light" id="credits">
+  <div class="wallbg" aria-hidden="true"><img src="assets/bg/palm-wall.webp" srcset="assets/bg/palm-wall-800.webp 800w, assets/bg/palm-wall.webp 1344w" sizes="100vw" alt="" loading="lazy"></div>
+  <p class="kicker">Every series</p>
+  <h2>Credits</h2>
+  <div class="credit-cols">
+    <div><h3>Series</h3><ul class="clist" data-credits="Series"></ul></div>
+    <div><h3>Film, shorts &amp; coming up</h3><ul class="clist" data-credits="Other"></ul></div>
+  </div>
+  <p class="credit-note">From IMDb · credits before 2025 are billed as Mark Vega · <a href="https://www.imdb.com/name/nm8746509/" rel="noopener">Full IMDb page</a></p>
+</section>
+
+<footer class="light" data-in id="bookings">
+  <div class="bk bk-a">
+    <div class="ph-full" aria-hidden="true"><img src="assets/bg/lifeguard.webp" srcset="assets/bg/lifeguard-800.webp 800w, assets/bg/lifeguard.webp 1344w" sizes="100vw" alt="" loading="lazy"></div>
+    <i class="glow" aria-hidden="true"></i>
+    <div class="copy">
+      <p class="kicker">Casting &amp; bookings</p>
+      <h2>Mark<br>McClafferty</h2>
+      <div class="contact">
+        <a class="btn" href="https://www.imdb.com/name/nm8746509/" rel="noopener">Representation on IMDb</a>
+        <a class="btn ghost" href="https://www.instagram.com/markhmcclafferty/" rel="noopener">Message on Instagram</a>
+      </div>
+      <p class="contact-note">Based in Los Angeles. Agent and manager details are listed on his IMDbPro page.</p>
+      <p class="sign">See you at golden hour.</p>
+    </div>
+    <p class="colophon">&copy; 2026 Mark McClafferty <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Mark McClafferty's official site</span></p>
+  </div>
+</footer>
+
+<script src="assets/credits.js"></script>
+<script>
+(() => {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const row = c => `<li><i>${esc(c.t)}</i><span>${c.r ? 'as ' + esc(c.r) : ''}${c.n ? ' · ' + c.n : ''}${c.k !== 'Series' ? ' · ' + c.k : ''}</span><em>${c.y === 'Upcoming' ? 'Soon' : c.y}</em></li>`;
+  document.querySelector('[data-credits="Series"]').innerHTML = CREDITS.filter(c => c.k === 'Series' && c.y !== 'Upcoming').map(row).join('');
+  document.querySelector('[data-credits="Other"]').innerHTML = CREDITS.filter(c => c.k !== 'Series' || c.y === 'Upcoming').map(row).join('');
+  (() => { const ul = document.querySelector('[data-credits="Series"]'), n = ul.children.length; if (n <= 12) return;
+    ul.classList.add('clip'); const b = document.createElement('button'); b.className = 'more-credits'; b.type = 'button';
+    b.textContent = `Show all ${n} series`; b.onclick = () => { ul.classList.remove('clip'); b.remove(); }; ul.after(b); })();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toner = document.querySelector('[data-toner]'), track = toner.querySelector('.track'), prints = [...track.children];
+  const pars = [...document.querySelectorAll('[data-par]')];
+  let ticking = false;
+  const tick = () => {
+    ticking = false;
+    /* toner: pinned; the bench slides sideways; each print tones as it passes the warm side of the screen */
+    const r = toner.getBoundingClientRect(), run = r.height - innerHeight;
+    if (r.bottom > -100 && r.top < innerHeight + 100) {
+      const p = Math.min(1, Math.max(0, -r.top / (run || 1)));
+      const span = Math.max(0, track.scrollWidth - innerWidth * .6);
+      track.style.transform = `translate3d(${-span * p}px, 0, 0)`;
+      prints.forEach(el => { const b = el.getBoundingClientRect(), cx = b.left + b.width / 2;
+        const a = Math.min(1, Math.max(0, (innerWidth * .72 - cx) / (innerWidth * .32)));
+        if (a > (+el.dataset.a || 0)) { el.dataset.a = a; el.style.setProperty('--a', a.toFixed(3)); el.classList.toggle('toned', a > .6); } });
+    }
+    if (reduce) return;
+    pars.forEach(im => { const b = im.closest('section, footer').getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return;
+      im.style.transform = `translate3d(0, ${(b.top + b.height / 2 - innerHeight / 2) * -parseFloat(im.dataset.par)}px, 0) scale(1.12)`; });
+  };
+  /* Scenes: drop the player until the play button is level with the projector lens (cover-fit maths on the backdrop photo; margin-bottom follows --drop, so iterate) */
+  const scr = document.querySelector('#screen'), pool = scr.querySelector('.beam-pool'), frame = scr.querySelector('.screen-frame'), bgi = scr.querySelector('.bgp img');
+  const alignBeam = () => {
+    if (innerWidth <= 980) { pool.style.removeProperty('--drop'); return; }
+    for (let k = 0; k < 6; k++) {
+      const box = bgi.getBoundingClientRect(), sc = Math.max(box.width / 1344, box.height / 756);
+      const lensY = box.top + (box.height - 756 * sc) / 2 + 378 * sc;
+      const f = frame.getBoundingClientRect(), cur = parseFloat(getComputedStyle(pool).getPropertyValue('--drop')) || 0;
+      const d = lensY - (f.top + f.height / 2);
+      if (Math.abs(d) < 1) break;
+      pool.style.setProperty('--drop', Math.max(0, cur + d).toFixed(1) + 'px');
+    }
+  };
+  addEventListener('resize', alignBeam); addEventListener('load', alignBeam); alignBeam();
+  if (window.ResizeObserver) new ResizeObserver(alignBeam).observe(frame);
+  if (reduce) prints.forEach(el => { el.dataset.a = 1; el.style.setProperty('--a', 1); el.classList.add('toned'); });
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick); addEventListener('load', tick); tick();
+})();
+</script>
+<script src="assets/mark.js" defer></script>
+<script src="assets/picker.js" defer></script>
+</body>
+</html>
